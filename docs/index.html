@@ -1,699 +1,624 @@
-```html
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Engineering Design Assistant (EDA) | โปรแกรมคำนวณวิศวกรรมสุขาภิบาล</title>
+<title>Engineering Design Assistant (EDA) | โปรแกรมออกแบบระบบวิศวกรรมสุขาภิบาล</title>
 
-<meta name="description" content="Engineering Design Assistant (EDA) โปรแกรมช่วยคำนวณและออกแบบระบบวิศวกรรมสุขาภิบาล ระบบท่อระบายน้ำ น้ำดี น้ำเสีย และงานออกแบบภายในอาคาร">
-<meta name="keywords" content="Engineering Design Assistant, EDA, วิศวกรรมสุขาภิบาล, คำนวณระบบท่อ, ออกแบบระบบท่อ, ท่อน้ำดี, ท่อน้ำเสีย, โปรแกรมวิศวกรรม">
+<meta name="description" content="Engineering Design Assistant โปรแกรมช่วยคำนวณและออกแบบระบบวิศวกรรมสุขาภิบาล ระบบท่อระบายน้ำ ถังเก็บน้ำ ระบบน้ำเย็น และระบบน้ำเสีย">
+<meta name="keywords" content="Engineering Design Assistant, EDA, วิศวกรรมสุขาภิบาล, คำนวณท่อ, ออกแบบระบบท่อ, โปรแกรมวิศวกรรม">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#102b50">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Engineering Design Assistant (EDA)">
-<meta property="og:description" content="คำนวณออกแบบระบบวิศวกรรมสุขาภิบาลง่ายๆ ด้วยตัวคุณ">
-<meta property="og:image" content="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/assets/eda_logo.png">
+<meta property="og:description" content="โปรแกรมช่วยคำนวณและออกแบบระบบวิศวกรรมสุขาภิบาล">
+<meta property="og:image" content="./assets/eda_logo.png">
 
-<link rel="icon" href="./assets/favicon.ico.ico" type="image/x-icon">
+<link rel="icon" href="./assets/eda_logo.png" type="image/png">
 <link rel="apple-touch-icon" href="./assets/eda_logo.png">
 
 <style>
-
-/* ==============================
-   GLOBAL
-============================== */
-
 :root {
-    --navy: #102b50;
-    --navy2: #173c61;
-    --blue: #2372c8;
-    --cyan: #35c5e8;
-    --text: #172d48;
-    --muted: #748295;
-    --light: #f5f8fc;
-    --border: #e2e8ef;
-    --white: #ffffff;
+  --navy: #102b50;
+  --blue: #216bc1;
+  --cyan: #38bde5;
+  --text: #18304d;
+  --muted: #718096;
+  --border: #e1e7ee;
+  --light: #f5f8fc;
 }
 
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+  scroll-behavior: smooth;
 }
 
 body {
-    margin: 0;
-    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-    color: var(--text);
-    background: var(--white);
-    line-height: 1.7;
+  font-family: "Leelawadee UI", Tahoma, Arial, sans-serif;
+  color: var(--text);
+  background: #fff;
+  line-height: 1.7;
 }
 
 a {
-    text-decoration: none;
-    color: inherit;
+  text-decoration: none;
+  color: inherit;
 }
 
 img {
-    max-width: 100%;
+  max-width: 100%;
+  display: block;
 }
 
 .wrap {
-    width: min(1200px, 90%);
-    margin: auto;
+  width: min(1200px, 90%);
+  margin: auto;
 }
 
-.section {
-    padding: 85px 0;
-}
-
-.eyebrow {
-    display: inline-block;
-    color: var(--blue);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 3px;
-    margin-bottom: 12px;
-}
-
-.heading {
-    text-align: center;
-    margin-bottom: 48px;
-}
-
-.heading h2 {
-    font-size: clamp(24px, 3vw, 34px);
-    line-height: 1.35;
-    margin: 0 0 14px;
-    color: var(--navy);
-}
-
-.heading p {
-    color: var(--muted);
-    margin: 0;
-}
-
-
-/* ==============================
-   HEADER
-============================== */
+/* HEADER */
 
 .header {
-    height: 82px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 5%;
-    background: rgba(255,255,255,.97);
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+  height: 82px;
+  padding: 0 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #edf0f4;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .brand img {
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
 }
 
 .brand b {
-    display: block;
-    color: var(--navy);
-    font-size: 16px;
+  display: block;
+  font-size: 17px;
 }
 
 .brand small {
-    display: block;
-    color: #8290a0;
-    font-size: 10px;
-    letter-spacing: 2px;
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
 }
 
-.header nav {
-    display: flex;
-    align-items: center;
-    gap: 30px;
+nav {
+  display: flex;
+  gap: 28px;
 }
 
-.header nav a {
-    font-size: 14px;
-    color: #536276;
-    transition: .2s;
+nav a {
+  font-size: 14px;
+  color: #526174;
 }
 
-.header nav a:hover {
-    color: var(--blue);
+nav a:hover {
+  color: var(--blue);
 }
 
-
-/* ==============================
-   HERO
-============================== */
+/* HERO */
 
 .hero {
-    min-height: 560px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 55px;
-    padding-top: 65px;
-    padding-bottom: 65px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+  padding-top: 75px;
+  padding-bottom: 85px;
 }
 
-.hero-copy h1 {
-    font-size: clamp(34px, 4.5vw, 58px);
-    line-height: 1.35;
-    color: var(--navy);
-    margin: 8px 0 22px;
-    font-weight: 800;
+.eyebrow {
+  color: var(--blue);
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
 }
 
-.hero-copy h1 em {
-    font-style: normal;
-    color: var(--blue);
+.hero h1 {
+  font-size: clamp(34px, 4.5vw, 56px);
+  line-height: 1.35;
+  margin: 20px 0;
+  color: var(--navy);
 }
 
-.hero-copy p {
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 2;
-    max-width: 590px;
+.hero h1 em {
+  font-style: normal;
+  color: var(--blue);
+}
+
+.hero-copy > p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 2;
+  max-width: 580px;
 }
 
 .actions {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-top: 30px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 30px;
 }
 
 .btn {
-    min-height: 56px;
-    padding: 14px 24px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    border-radius: 10px;
-    font-weight: 700;
-    transition: .2s;
-}
-
-.btn:hover {
-    transform: translateY(-2px);
+  padding: 14px 25px;
+  border-radius: 10px;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: .2s;
 }
 
 .primary {
-    color: white;
-    background: var(--blue);
-    box-shadow: 0 8px 20px rgba(35,114,200,.2);
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 8px 20px #216bc126;
 }
 
 .primary:hover {
-    background: #185ca7;
+  background: var(--navy);
+  transform: translateY(-2px);
 }
 
 .secondary {
-    color: var(--navy);
-    border: 1px solid var(--border);
-    background: white;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.secondary:hover {
+  border-color: var(--blue);
+  color: var(--blue);
 }
 
 .secure {
-    margin-top: 22px;
-    font-size: 12px;
-    color: #8491a0;
-    display: flex;
-    align-items: center;
-    gap: 9px;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .secure i {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #2ab78b;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #22ad76;
+  border-radius: 50%;
+  margin-right: 7px;
 }
+
+/* HERO IMAGE */
 
 .hero-visual {
-    width: 100%;
+  position: relative;
 }
 
-.hero-image {
-    display: block;
-    width: 100%;
-    height: 390px;
-    object-fit: contain;
-    border-radius: 18px;
+.hero-photo {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px #102b5020;
 }
 
+.float-card {
+  position: absolute;
+  bottom: -22px;
+  right: -15px;
+  background: white;
+  border-radius: 15px;
+  padding: 17px 22px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 10px 35px #00000018;
+}
 
-/* ==============================
-   FACTS
-============================== */
+.float-card > span {
+  background: #eaf3ff;
+  color: var(--blue);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 22px;
+}
+
+.float-card b {
+  display: block;
+  font-size: 14px;
+}
+
+.float-card small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* FACTS */
 
 .facts {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    background: var(--light);
-    padding: 30px 5%;
-    gap: 20px;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+  background: var(--navy);
+  color: white;
+  padding: 30px 5%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
 }
 
 .facts div {
-    text-align: center;
+  text-align: center;
 }
 
 .facts small {
-    display: block;
-    color: var(--muted);
-    font-size: 12px;
+  display: block;
+  color: #a8bed5;
+  font-size: 12px;
 }
 
 .facts b {
-    display: block;
-    color: var(--navy);
-    margin-top: 5px;
-    font-size: 14px;
+  display: block;
+  font-size: 14px;
+  margin-top: 5px;
 }
 
+/* FEATURES */
 
-/* ==============================
-   ENGINEERING TOOLS
-============================== */
+.section {
+  padding-top: 85px;
+  padding-bottom: 85px;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.heading h2 {
+  font-size: 32px;
+  margin: 10px 0;
+  color: var(--navy);
+}
+
+.heading p {
+  color: var(--muted);
+  font-size: 15px;
+}
 
 .features {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
 }
 
 .features article {
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 28px 24px;
-    min-height: 235px;
-    background: white;
-    transition: .25s;
+  padding: 27px 23px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: white;
+  transition: .25s;
 }
 
 .features article:hover {
-    transform: translateY(-5px);
-    border-color: #a8c9ed;
-    box-shadow: 0 12px 30px rgba(20,55,90,.08);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px #102b5010;
+  border-color: #b9d3f2;
 }
 
 .ico {
-    width: 52px;
-    height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 12px;
-    background: #eaf3fc;
-    color: var(--blue);
-    font-size: 27px;
-    font-weight: 700;
-    margin-bottom: 18px;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf3ff;
+  color: var(--blue);
+  font-size: 25px;
+  margin-bottom: 18px;
 }
 
 .features h3 {
-    font-size: 17px;
-    margin: 0 0 12px;
-    color: var(--navy);
+  font-size: 17px;
+  margin-bottom: 12px;
+  color: var(--navy);
 }
 
 .features p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.9;
-    margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
 }
 
 .note {
-    text-align: center;
-    color: #98a3b0;
-    font-size: 12px;
-    margin-top: 25px;
+  text-align: center;
+  margin-top: 28px;
+  font-size: 12px;
+  color: #9aa5b1;
 }
 
-
-/* ==============================
-   SHOWCASE
-============================== */
+/* PREVIEW */
 
 .showcase {
-    padding: 85px 0;
-    background: #f5f8fc;
+  padding: 80px 0;
+  background: var(--light);
 }
 
 .preview {
-    display: grid;
-    grid-template-columns: 1.15fr .85fr;
-    gap: 55px;
-    align-items: center;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 55px;
 }
 
-.mock {
-    background: white;
-    padding: 12px;
-    border-radius: 16px;
-    box-shadow: 0 12px 35px rgba(20,50,80,.08);
-    overflow: hidden;
-}
-
-.sanitary-preview {
-    width: 100%;
-    height: 430px;
-    display: block;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 10px;
-}
-
-.mock small {
-    display: block;
-    text-align: center;
-    padding: 12px 5px 5px;
-    color: var(--muted);
-    font-size: 12px;
+.preview-image {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid #dce4ee;
+  box-shadow: 0 15px 40px #102b5015;
 }
 
 .preview-copy h3 {
-    font-size: clamp(25px,3vw,36px);
-    line-height: 1.5;
-    color: var(--navy);
-    margin: 10px 0 18px;
+  font-size: 30px;
+  line-height: 1.5;
+  margin: 15px 0;
+  color: var(--navy);
 }
 
 .preview-copy p {
-    color: var(--muted);
-    line-height: 2;
+  color: var(--muted);
+  line-height: 2;
 }
 
-
-/* ==============================
-   DOWNLOAD
-============================== */
+/* DOWNLOAD */
 
 .download {
-    background: linear-gradient(125deg,#102b50,#194b78);
-    padding: 75px 0 35px;
-    color: white;
+  background: var(--navy);
+  color: white;
+  padding: 75px 0 35px;
 }
 
 .download-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 35px;
 }
 
 .light {
-    color: #80d8f1;
+  color: #83caff;
 }
 
 .download h2 {
-    font-size: clamp(24px,3vw,34px);
-    margin: 0 0 12px;
+  font-size: 30px;
+  margin: 12px 0;
 }
 
 .download-inner p {
-    color: #c1d0df;
+  color: #b5c8dc;
 }
 
 .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 20px;
-    color: #9ed9ed;
-    font-size: 13px;
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  color: #8edbff;
+  font-size: 13px;
 }
 
 .download-action {
-    min-width: 240px;
-    text-align: center;
+  min-width: 220px;
+  text-align: center;
 }
 
 .dl {
-    width: 100%;
-    background: #2d91e9;
-    color: white;
+  background: #2a9be8;
+  color: white;
+  width: 100%;
 }
 
 .dl:hover {
-    background: #1975c8;
+  background: #1684cf;
 }
 
 .release-link {
-    display: block;
-    color: #b8d9ef;
-    font-size: 13px;
-    margin-top: 16px;
+  display: block;
+  color: #9bdfff;
+  font-size: 13px;
+  margin-top: 15px;
 }
 
 #status {
-    font-size: 12px;
-    color: #a9c1d4;
-    margin-top: 12px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: #a9bfd5;
 }
 
 .requirements {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 25px;
-    border-top: 1px solid rgba(255,255,255,.17);
-    margin-top: 55px;
-    padding-top: 25px;
-    color: #c0d0df;
-    font-size: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  border-top: 1px solid #ffffff20;
+  margin-top: 45px;
+  padding-top: 25px;
+  font-size: 12px;
+  color: #c4d5e6;
 }
 
-
-/* ==============================
-   RELEASE HISTORY
-============================== */
+/* VERSIONS */
 
 .release-list {
-    display: grid;
-    gap: 15px;
+  display: grid;
+  gap: 15px;
 }
 
 .release-item {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px 25px;
-    background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
 }
 
 .release-item h3 {
-    margin: 0 0 8px;
-    color: var(--navy);
-    font-size: 17px;
+  color: var(--blue);
+  font-size: 17px;
 }
 
 .release-item p {
-    color: var(--muted);
-    font-size: 14px;
-    white-space: pre-line;
+  white-space: pre-line;
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 8px;
 }
 
 .release-item a {
-    color: var(--blue);
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.release-date {
-    color: #95a1af;
-    font-size: 12px;
+  display: inline-block;
+  color: var(--blue);
+  font-size: 13px;
+  margin-top: 10px;
 }
 
 .loading {
-    color: var(--muted);
-    text-align: center;
-    padding: 25px;
+  text-align: center;
+  color: var(--muted);
 }
 
-
-/* ==============================
-   FOOTER
-============================== */
+/* FOOTER */
 
 footer {
-    padding: 30px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    border-top: 1px solid var(--border);
-    background: white;
+  border-top: 1px solid var(--border);
+  padding: 25px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
-footer > span {
-    color: #8b98a8;
-    font-size: 12px;
-}
-
+footer > span,
 footer > a:last-child {
-    color: var(--blue);
-    font-size: 13px;
-    font-weight: 700;
+  font-size: 12px;
+  color: var(--muted);
 }
 
+/* RESPONSIVE */
 
-/* ==============================
-   MOBILE
-============================== */
+@media(max-width: 900px) {
+  .hero {
+    gap: 30px;
+  }
 
-@media(max-width:900px) {
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-    .hero {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
+  .facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-    .hero-image {
-        height: auto;
-        max-height: 430px;
-    }
-
-    .features {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .facts {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .preview {
-        grid-template-columns: 1fr;
-    }
-
-    .download-inner {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .download-action {
-        width: 100%;
-    }
+  .preview {
+    grid-template-columns: 1fr;
+  }
 }
 
-@media(max-width:600px) {
+@media(max-width: 650px) {
+  .header {
+    height: auto;
+    padding: 15px 5%;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
 
-    .header {
-        height: auto;
-        min-height: 75px;
-        padding: 12px 5%;
-        flex-wrap: wrap;
-        gap: 12px;
-    }
+  nav {
+    width: 100%;
+    gap: 17px;
+    overflow-x: auto;
+  }
 
-    .brand img {
-        width: 40px;
-        height: 40px;
-    }
+  nav a {
+    white-space: nowrap;
+    font-size: 12px;
+  }
 
-    .brand b {
-        font-size: 13px;
-    }
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 45px;
+    gap: 45px;
+  }
 
-    .header nav {
-        width: 100%;
-        overflow-x: auto;
-        gap: 20px;
-        padding: 5px 0;
-    }
+  .hero-photo {
+    height: 280px;
+  }
 
-    .header nav a {
-        white-space: nowrap;
-        font-size: 12px;
-    }
+  .hero h1 {
+    font-size: 36px;
+  }
 
-    .hero {
-        padding-top: 45px;
-        padding-bottom: 45px;
-    }
+  .features {
+    grid-template-columns: 1fr;
+  }
 
-    .hero-copy h1 {
-        font-size: 34px;
-    }
+  .facts {
+    gap: 20px 10px;
+  }
 
-    .features {
-        grid-template-columns: 1fr;
-    }
+  .facts b {
+    font-size: 12px;
+  }
 
-    .facts {
-        padding: 25px 4%;
-    }
+  .heading h2 {
+    font-size: 25px;
+  }
 
-    .facts b {
-        font-size: 12px;
-    }
+  .download-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 
-    .section,
-    .showcase {
-        padding: 60px 0;
-    }
+  .download-action {
+    width: 100%;
+  }
 
-    .sanitary-preview {
-        height: 300px;
-    }
-
-    .requirements {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    footer {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+  .requirements {
+    flex-direction: column;
+    gap: 8px;
+  }
 }
-
 </style>
 </head>
 
-
 <body>
 
-<!-- ==============================
-     HEADER
-============================== -->
-
+<!-- HEADER -->
 <header class="header">
 
 <a class="brand" href="#home">
-
 <img src="./assets/eda_logo.png" alt="EDA Logo">
-
 <span>
 <b>Engineering Design Assistant</b>
 <small>ENGINEERING SOFTWARE</small>
 </span>
-
 </a>
 
 <nav>
-<a href="#features">เครื่องมือคำนวณ</a>
+<a href="#features">เครื่องมือออกแบบ</a>
 <a href="#preview">ภาพตัวอย่าง</a>
 <a href="#download">ดาวน์โหลด</a>
 <a href="#versions">เวอร์ชัน</a>
@@ -701,21 +626,14 @@ footer > a:last-child {
 
 </header>
 
-
 <main id="home">
 
-
-<!-- ==============================
-     HERO
-============================== -->
-
+<!-- HERO -->
 <section class="hero wrap">
 
 <div class="hero-copy">
 
-<span class="eyebrow">
-ENGINEERING DESIGN SOFTWARE
-</span>
+<span class="eyebrow">SANITARY ENGINEERING DESIGN SOFTWARE</span>
 
 <h1>
 คำนวณออกแบบระบบ<br>
@@ -724,22 +642,16 @@ ENGINEERING DESIGN SOFTWARE
 </h1>
 
 <p>
-Engineering Design Assistant (EDA)
-โปรแกรมช่วยคำนวณและออกแบบระบบวิศวกรรมสุขาภิบาล
-สำหรับงานระบบท่อและงานออกแบบภายในอาคาร
-รวมเครื่องมือช่วยทำงานไว้ในโปรแกรมเดียว
+Engineering Design Assistant (EDA) โปรแกรมช่วยคำนวณและออกแบบระบบวิศวกรรมสุขาภิบาล ช่วยให้การทำงานด้านระบบท่อและระบบประกอบอาคารเป็นเรื่องง่ายและเป็นระบบมากขึ้น
 </p>
 
 <div class="actions">
-
 <a class="btn primary" href="#download">
 ดาวน์โหลดโปรแกรม ↓
 </a>
-
 <a class="btn secondary" href="#features">
-ดูเครื่องมือคำนวณ
+ดูเครื่องมือออกแบบ
 </a>
-
 </div>
 
 <div class="secure">
@@ -749,29 +661,38 @@ Engineering Design Assistant (EDA)
 
 </div>
 
-
 <div class="hero-visual">
 
 <img
-class="hero-image"
-src="./assets/eda_tools_preview.webp.png"
-alt="หน้าเลือกเครื่องมือออกแบบ Engineering Design Assistant"
+class="hero-photo"
+src="./assets/sanitary_piping.jpg.jpg"
+alt="ภาพระบบท่อวิศวกรรมสุขาภิบาลภายในอาคาร"
+onerror="this.alt='ไม่พบภาพ sanitary_piping.jpg.jpg';this.style.background='#eaf0f6';"
 >
+
+<div class="float-card">
+<span>↗</span>
+<div>
+<b>Sanitary Engineering</b>
+<small>Engineering Design Assistant</small>
+</div>
+</div>
 
 </div>
 
 </section>
 
-
-<!-- ==============================
-     PROGRAM INFORMATION
-============================== -->
-
+<!-- PROGRAM INFORMATION -->
 <section class="facts">
 
 <div>
 <small>ชื่อโปรแกรม</small>
 <b>Engineering Design Assistant</b>
+</div>
+
+<div>
+<small>ประเภทงาน</small>
+<b>Sanitary Engineering</b>
 </div>
 
 <div>
@@ -784,174 +705,97 @@ alt="หน้าเลือกเครื่องมือออกแบบ
 <b>Windows Installer (.exe)</b>
 </div>
 
-<div>
-<small>แหล่งดาวน์โหลด</small>
-<b>GitHub Releases</b>
-</div>
-
 </section>
 
-
-<!-- ==============================
-     ENGINEERING TOOLS
-============================== -->
-
+<!-- FEATURES -->
 <section class="section wrap" id="features">
 
 <div class="heading">
 
-<span class="eyebrow">
-EDA ENGINEERING TOOLS
-</span>
+<span class="eyebrow">WHAT YOU CAN DO</span>
 
-<h2>
-เครื่องมือคำนวณออกแบบระบบวิศวกรรมสุขาภิบาล
-</h2>
+<h2>เครื่องมือสำหรับงานวิศวกรรมสุขาภิบาล</h2>
 
-<p>
-รวมเครื่องมือช่วยคำนวณและออกแบบระบบสุขาภิบาล
-สำหรับงานวิศวกรรมภายในอาคารไว้ในโปรแกรมเดียว
-</p>
+<p>รวมเครื่องมือช่วยคำนวณและออกแบบระบบวิศวกรรมไว้ในพื้นที่ทำงานเดียว</p>
 
 </div>
-
 
 <div class="features">
 
-
 <article>
-
 <div class="ico">⌁</div>
-
-<h3>ขนาดท่อระบายน้ำฝน</h3>
-
+<h3>คำนวณขนาดท่อระบายน้ำ</h3>
 <p>
-คำนวณขนาดท่อระบายน้ำฝนจากพื้นที่รับน้ำฝน
-และปริมาณน้ำฝนตามหลักการออกแบบทางวิศวกรรม
+คำนวณขนาดท่อระบายน้ำฝนและปริมาณน้ำไหลตามหลักการออกแบบทางวิศวกรรม
 </p>
-
 </article>
 
+<article>
+<div class="ico">∑</div>
+<h3>ออกแบบถังเก็บน้ำ</h3>
+<p>
+คำนวณปริมาตรถังน้ำดีและถังบำบัดหรือกักเก็บน้ำเสียตามความต้องการใช้งาน
+</p>
+</article>
 
 <article>
-
 <div class="ico">▤</div>
-
-<h3>ถังน้ำดีและถังน้ำเสีย</h3>
-
+<h3>คำนวณขนาดท่อน้ำเย็น (CW)</h3>
 <p>
-คำนวณปริมาตรถังเก็บน้ำใช้
-น้ำสำรอง และถังบำบัดน้ำเสีย
-เพื่อกำหนดขนาดให้เหมาะสมกับอาคาร
+คำนวณขนาดท่อระบบน้ำเย็นและอัตราการไหลสำหรับงานระบบภายในอาคาร
 </p>
-
 </article>
-
 
 <article>
-
-<div class="ico">❄</div>
-
-<h3>ขนาดท่อ CW</h3>
-
+<div class="ico">▧</div>
+<h3>คำนวณขนาดท่อ SW / KW</h3>
 <p>
-คำนวณขนาดท่อระบบน้ำเย็น (Cold Water)
-โดยพิจารณาปริมาณการใช้น้ำและอัตราการไหล
+คำนวณขนาดท่อระบบระบายน้ำเสียและระบบน้ำทิ้งจากการใช้งานภายในอาคาร
 </p>
-
 </article>
-
-
-<article>
-
-<div class="ico">⌁</div>
-
-<h3>ขนาดท่อ SW / KW</h3>
-
-<p>
-คำนวณขนาดท่อระบบน้ำเสีย (Soil Waste)
-และน้ำทิ้งจากครัว (Kitchen Waste)
-สำหรับระบบระบายน้ำภายในอาคาร
-</p>
-
-</article>
-
 
 </div>
 
-
 <p class="note">
-Engineering Design Assistant
-เครื่องมือช่วยคำนวณและออกแบบระบบวิศวกรรมสุขาภิบาล
+ความสามารถในการใช้งานขึ้นอยู่กับโมดูลและเวอร์ชันของโปรแกรมที่เผยแพร่
 </p>
 
 </section>
 
-
-<!-- ==============================
-     ENGINEERING PROJECT IMAGE
-============================== -->
-
+<!-- PREVIEW IMAGE -->
 <section class="showcase" id="preview">
 
 <div class="wrap">
 
 <div class="heading">
-
-<span class="eyebrow">
-REAL ENGINEERING WORK
-</span>
-
-<h2>
-ตัวอย่างงานระบบวิศวกรรมสุขาภิบาล
-</h2>
-
-<p>
-ตัวอย่างงานติดตั้งระบบท่อสุขาภิบาลภายในอาคาร
-</p>
-
+<span class="eyebrow">WORKSPACE PREVIEW</span>
+<h2>พื้นที่ทำงานของ EDA</h2>
+<p>ตัวอย่างเครื่องมือออกแบบและคำนวณภายในโปรแกรม</p>
 </div>
-
 
 <div class="preview">
 
-
-<div class="mock">
-
 <img
-class="sanitary-preview"
-src="./assets/sanitary_piping.jpg.jpg"
-alt="ตัวอย่างงานติดตั้งระบบท่อสุขาภิบาลภายในอาคาร"
-loading="lazy"
->
-
-<small>
-ตัวอย่างงานติดตั้งระบบท่อสุขาภิบาล
-</small>
-
-</div>
-
+class="preview-image"
+src="./assets/eda_tools_preview.webp.png"
+alt="ตัวอย่างเครื่องมือออกแบบระบบวิศวกรรมสุขาภิบาลใน EDA"
+onerror="this.alt='ไม่พบภาพ eda_tools_preview.webp.png';this.style.background='#eaf0f6';"
+/>
 
 <div class="preview-copy">
 
-<span class="eyebrow">
-YOUR ENGINEERING WORKSPACE
-</span>
+<span class="eyebrow">YOUR ENGINEERING WORKSPACE</span>
 
 <h3>
-ออกแบบและคำนวณ<br>
-งานระบบสุขาภิบาล
+รวมเครื่องมือคำนวณ<br>
+ไว้ในโปรแกรมเดียว
 </h3>
 
 <p>
-ช่วยจัดการข้อมูลการออกแบบและการคำนวณทางวิศวกรรม
-ตั้งแต่งานระบบท่อ การคำนวณปริมาณวัสดุ
-ไปจนถึงการสรุปผลการออกแบบ
-เพื่อช่วยให้การทำงานเป็นระบบมากขึ้น
+ออกแบบและคำนวณระบบวิศวกรรมสุขาภิบาลได้อย่างเป็นระบบ ตั้งแต่การคำนวณขนาดท่อ การออกแบบถังเก็บน้ำ ไปจนถึงระบบน้ำเย็นและระบบระบายน้ำเสีย
 </p>
 
 </div>
-
 
 </div>
 
@@ -959,43 +803,27 @@ YOUR ENGINEERING WORKSPACE
 
 </section>
 
-
-<!-- ==============================
-     DOWNLOAD
-============================== -->
-
+<!-- DOWNLOAD -->
 <section class="download" id="download">
 
 <div class="wrap download-inner">
 
-
 <div>
 
-<span class="eyebrow light">
-GET THE LATEST VERSION
-</span>
+<span class="eyebrow light">GET THE LATEST VERSION</span>
 
-<h2>
-ดาวน์โหลด Engineering Design Assistant
-</h2>
+<h2>ดาวน์โหลด Engineering Design Assistant</h2>
 
 <p>
-ดาวน์โหลดตัวติดตั้งโปรแกรมสำหรับ Windows
-จาก GitHub Releases
+ดาวน์โหลดตัวติดตั้งสำหรับ Windows จาก GitHub Releases
 </p>
 
 <div class="meta">
-
-<span id="version">
-กำลังตรวจสอบเวอร์ชัน…
-</span>
-
+<span id="version">กำลังตรวจสอบเวอร์ชัน...</span>
 <span id="size"></span>
-
 </div>
 
 </div>
-
 
 <div class="download-action">
 
@@ -1010,8 +838,8 @@ rel="noopener"
 </a>
 
 <a
-id="release-link"
 class="release-link"
+id="release-link"
 href="https://github.com/0623513755film-sudo/Engineering-Design-Assistant/releases"
 target="_blank"
 rel="noopener"
@@ -1025,224 +853,159 @@ rel="noopener"
 
 </div>
 
-
 </div>
 
-
 <div class="wrap requirements">
-
 <b>ความต้องการเบื้องต้น</b>
-
 <span>Windows 10 / 11</span>
-
 <span>พื้นที่ว่างสำหรับติดตั้งโปรแกรม</span>
-
 <span>สิทธิ์ติดตั้งโปรแกรมบนเครื่อง</span>
-
 </div>
 
 </section>
 
-
-<!-- ==============================
-     RELEASE HISTORY
-============================== -->
-
+<!-- VERSION HISTORY -->
 <section class="section wrap" id="versions">
 
 <div class="heading">
-
-<span class="eyebrow">
-RELEASE NOTES
-</span>
-
-<h2>
-เวอร์ชันและประวัติการอัปเดต
-</h2>
-
-<p>
-ข้อมูลเวอร์ชันและรายละเอียดการอัปเดตจาก GitHub Releases
-</p>
-
+<span class="eyebrow">RELEASE NOTES</span>
+<h2>เวอร์ชันและประวัติการอัปเดต</h2>
+<p>ข้อมูลดึงจาก GitHub Releases โดยอัตโนมัติ</p>
 </div>
 
-
 <div id="release-list" class="release-list">
-
-<p class="loading">
-กำลังโหลดประวัติเวอร์ชัน…
-</p>
-
+<p class="loading">กำลังโหลดประวัติเวอร์ชัน...</p>
 </div>
 
 </section>
 
-
 </main>
 
-
-<!-- ==============================
-     FOOTER
-============================== -->
-
+<!-- FOOTER -->
 <footer>
 
 <a class="brand" href="#home">
-
 <img src="./assets/eda_logo.png" alt="EDA Logo">
-
 <span>
 <b>Engineering Design Assistant</b>
 <small>ENGINEERING SOFTWARE</small>
 </span>
-
 </a>
 
 <span>
 © <span id="year"></span> Engineering Design Assistant
 </span>
 
-<a href="#download">
-ดาวน์โหลด EDA ↑
-</a>
+<a href="#download">ดาวน์โหลด EDA ↑</a>
 
 </footer>
 
-
-<!-- ==============================
-     JAVASCRIPT
-     GITHUB RELEASE API
-============================== -->
-
+<!-- JAVASCRIPT -->
 <script>
 
 const GITHUB_API =
 "https://api.github.com/repos/0623513755film-sudo/Engineering-Design-Assistant/releases";
 
-const GITHUB_RELEASES =
+const RELEASE_PAGE =
 "https://github.com/0623513755film-sudo/Engineering-Design-Assistant/releases";
 
 document.getElementById("year").textContent =
 new Date().getFullYear();
 
-
 async function loadReleases() {
 
-    const version = document.getElementById("version");
-    const size = document.getElementById("size");
-    const status = document.getElementById("status");
-    const list = document.getElementById("release-list");
-    const button = document.getElementById("download-button");
-    const releaseLink = document.getElementById("release-link");
+const version = document.getElementById("version");
+const size = document.getElementById("size");
+const status = document.getElementById("status");
+const list = document.getElementById("release-list");
+const button = document.getElementById("download-button");
 
-    try {
+try {
 
-        const response = await fetch(GITHUB_API, {
-            headers: {
-                "Accept": "application/vnd.github+json"
-            }
-        });
+const response = await fetch(GITHUB_API);
 
-        if (!response.ok) {
-            throw new Error("GitHub API response: " + response.status);
-        }
+if (!response.ok) {
+throw new Error("GitHub API unavailable");
+}
 
-        const releases = await response.json();
+const releases = await response.json();
 
-        if (!Array.isArray(releases) || releases.length === 0) {
+if (!Array.isArray(releases) || releases.length === 0) {
+throw new Error("No releases found");
+}
 
-            version.textContent = "ยังไม่มี Release";
-            status.textContent = "ยังไม่มีเวอร์ชันที่เผยแพร่";
-            list.innerHTML =
-                '<p class="loading">ยังไม่มีประวัติเวอร์ชัน</p>';
+const latest = releases[0];
 
-            return;
-        }
+version.textContent = latest.tag_name || "Latest Version";
 
-        const latest = releases[0];
+button.href = latest.html_url || RELEASE_PAGE;
 
-        version.textContent =
-            "เวอร์ชันล่าสุด: " + latest.tag_name;
+const exe = latest.assets.find(asset =>
+asset.name.toLowerCase().endsWith(".exe")
+);
 
-        status.textContent =
-            "เชื่อมต่อ GitHub Releases สำเร็จ";
+if (exe) {
+size.textContent =
+"ขนาดไฟล์ " +
+(exe.size / 1024 / 1024).toFixed(2) +
+" MB";
 
-        releaseLink.href = latest.html_url || GITHUB_RELEASES;
+button.href = exe.browser_download_url;
+}
 
-        const installer = (latest.assets || []).find(asset =>
-            /\.exe$/i.test(asset.name)
-        );
+status.textContent = "พร้อมดาวน์โหลดเวอร์ชันล่าสุด";
 
-        if (installer) {
+list.innerHTML = "";
 
-            button.href = installer.browser_download_url;
+releases.forEach(release => {
 
-            size.textContent =
-                "ขนาดไฟล์: " +
-                (installer.size / 1024 / 1024).toFixed(2) +
-                " MB";
+const item = document.createElement("article");
+item.className = "release-item";
 
-        } else {
+const title = document.createElement("h3");
+title.textContent = release.tag_name || "Version";
 
-            button.href = latest.html_url || GITHUB_RELEASES;
+const date = document.createElement("small");
+date.textContent =
+release.published_at
+? new Date(release.published_at).toLocaleDateString("th-TH")
+: "";
 
-            size.textContent = "ดูไฟล์ติดตั้งใน Release";
+const description = document.createElement("p");
+description.textContent =
+release.body || "ไม่มีรายละเอียดการอัปเดต";
 
-        }
+const link = document.createElement("a");
+link.href = release.html_url;
+link.target = "_blank";
+link.rel = "noopener";
+link.textContent = "ดูรายละเอียดเวอร์ชัน ↗";
 
-        list.innerHTML = "";
+item.append(title, date, description, link);
 
-        releases.forEach(release => {
+list.appendChild(item);
 
-            const item = document.createElement("article");
-            item.className = "release-item";
+});
 
-            const title = document.createElement("h3");
-            title.textContent =
-                release.name || release.tag_name;
+} catch (error) {
 
-            const date = document.createElement("div");
-            date.className = "release-date";
-            date.textContent =
-                "เผยแพร่เมื่อ: " +
-                new Date(release.published_at || release.created_at)
-                .toLocaleDateString("th-TH");
+version.textContent = "ดูเวอร์ชันล่าสุดบน GitHub";
 
-            const description = document.createElement("p");
-            description.textContent =
-                release.body || "ไม่มีรายละเอียดการอัปเดต";
+status.textContent =
+"ไม่สามารถโหลดข้อมูลอัตโนมัติได้ กรุณาเปิดหน้า Releases";
 
-            const link = document.createElement("a");
-            link.href = release.html_url;
-            link.target = "_blank";
-            link.rel = "noopener";
-            link.textContent = "ดูรายละเอียดเวอร์ชัน ↗";
+button.href = RELEASE_PAGE;
 
-            item.appendChild(title);
-            item.appendChild(date);
-            item.appendChild(description);
-            item.appendChild(link);
+list.innerHTML = "";
 
-            list.appendChild(item);
+const message = document.createElement("p");
+message.className = "loading";
+message.textContent =
+"ไม่สามารถโหลดประวัติเวอร์ชันได้ในขณะนี้";
 
-        });
+list.appendChild(message);
 
-    } catch (error) {
-
-        console.error("โหลด GitHub Releases ไม่สำเร็จ:", error);
-
-        version.textContent = "ไม่สามารถตรวจสอบเวอร์ชันได้";
-
-        status.textContent =
-            "ไม่สามารถเชื่อมต่อ GitHub ได้ในขณะนี้";
-
-        list.innerHTML =
-            '<p class="loading">ไม่สามารถโหลดประวัติเวอร์ชันได้ กรุณาลองใหม่ภายหลัง หรือดูข้อมูลที่ GitHub Releases</p>';
-
-        button.href = GITHUB_RELEASES;
-        releaseLink.href = GITHUB_RELEASES;
-
-    }
+}
 
 }
 
@@ -1252,4 +1015,3 @@ loadReleases();
 
 </body>
 </html>
-```
