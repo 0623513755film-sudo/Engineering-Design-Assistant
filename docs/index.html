@@ -5,23 +5,76 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Engineering Design Assistant (EDA) | ออกแบบระบบวิศวกรรมสุขาภิบาล</title>
+<title>Engineering Design Assistant (EDA) | วิศวกรรมสุขาภิบาล</title>
 
-<meta name="description" content="Engineering Design Assistant (EDA) โปรแกรมช่วยคำนวณออกแบบระบบวิศวกรรมสุขาภิบาล ระบบท่อ น้ำดี น้ำเสีย และงานออกแบบทางวิศวกรรม">
-<meta name="keywords" content="Engineering Design Assistant, EDA, วิศวกรรมสุขาภิบาล, คำนวณระบบท่อ, ออกแบบระบบท่อ, โปรแกรมวิศวกรรม">
+<meta name="description" content="Engineering Design Assistant (EDA) โปรแกรมช่วยคำนวณออกแบบระบบวิศวกรรมสุขาภิบาล ระบบท่อ น้ำดี น้ำเสีย และงานวิศวกรรม">
+<meta name="keywords" content="EDA, Engineering Design Assistant, วิศวกรรมสุขาภิบาล, ออกแบบระบบท่อ, คำนวณระบบท่อ">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#102b50">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Engineering Design Assistant (EDA)">
+<meta property="og:title" content="Engineering Design Assistant">
 <meta property="og:description" content="คำนวณออกแบบระบบวิศวกรรมสุขาภิบาลง่ายๆ ด้วยตัวคุณ">
 <meta property="og:image" content="./assets/eda_logo.png">
 
-<link rel="icon" href="./assets/favicon.ico.ico" type="image/x-icon">
-<link rel="shortcut icon" href="./assets/favicon.ico.ico">
+<link rel="icon" href="./assets/favicon.ico.ico">
 <link rel="apple-touch-icon" href="./assets/eda_logo.png">
 
 <link rel="stylesheet" href="./styles.css">
+
+<style>
+/* IMAGE FIX */
+.hero-visual {
+    width: 100%;
+    min-width: 0;
+}
+
+.hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 480px;
+    object-fit: contain;
+    border-radius: 18px;
+}
+
+.mock {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+.sanitary-preview {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+}
+
+.mock small {
+    display: block;
+    padding: 10px;
+}
+
+.brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+@media(max-width: 768px) {
+    .hero-image {
+        max-height: 350px;
+    }
+
+    .sanitary-preview {
+        max-height: 350px;
+    }
+}
+</style>
 
 </head>
 
@@ -50,58 +103,58 @@
 
 <main id="home">
 
-<!-- HERO SECTION -->
+<!-- HERO -->
 <section class="hero wrap">
 
-    <div class="hero-copy">
+<div class="hero-copy">
 
-        <span class="eyebrow">
-            ENGINEERING DESIGN SOFTWARE
-        </span>
+    <span class="eyebrow">
+        ENGINEERING DESIGN SOFTWARE
+    </span>
 
-        <h1>
-            คำนวณออกแบบระบบ<br>
-            <em>วิศวกรรมสุขาภิบาล</em><br>
-            ง่ายๆ ด้วยตัวคุณ
-        </h1>
+    <h1>
+        คำนวณออกแบบระบบ<br>
+        <em>วิศวกรรมสุขาภิบาล</em><br>
+        ง่ายๆ ด้วยตัวคุณ
+    </h1>
 
-        <p>
-            Engineering Design Assistant (EDA)
-            โปรแกรมช่วยคำนวณและออกแบบระบบวิศวกรรมสุขาภิบาล
-            รวมเครื่องมือสำหรับงานระบบท่อและงานออกแบบทางวิศวกรรม
-            ไว้ในโปรแกรมเดียว
-        </p>
+    <p>
+        Engineering Design Assistant (EDA)
+        โปรแกรมช่วยคำนวณและออกแบบระบบวิศวกรรมสุขาภิบาล
+        รวมเครื่องมือสำหรับงานระบบท่อและงานออกแบบทางวิศวกรรม
+        ไว้ในโปรแกรมเดียว
+    </p>
 
-        <div class="actions">
+    <div class="actions">
+        <a class="btn primary" href="#download">
+            ดาวน์โหลดโปรแกรม <span>↓</span>
+        </a>
 
-            <a class="btn primary" href="#download">
-                ดาวน์โหลดโปรแกรม <span>↓</span>
-            </a>
-
-            <a class="btn secondary" href="#features">
-                ดูความสามารถ
-            </a>
-
-        </div>
-
-        <div class="secure">
-            <i></i>
-            ดาวน์โหลดจาก GitHub Releases โดยตรง
-        </div>
-
+        <a class="btn secondary" href="#features">
+            ดูความสามารถ
+        </a>
     </div>
 
-
-    <!-- HERO IMAGE -->
-    <div class="hero-visual">
-
-        <img
-            src="./assets/eda_tools_preview.webp.png"
-            alt="หน้าเลือกเครื่องมือออกแบบ Engineering Design Assistant"
-            class="hero-image"
-        >
-
+    <div class="secure">
+        <i></i>
+        ดาวน์โหลดจาก GitHub Releases โดยตรง
     </div>
+
+</div>
+
+
+<!-- IMAGE 1: EDA TOOLS -->
+<div class="hero-visual">
+
+    <img
+        class="hero-image"
+        src="./assets/eda_tools_preview.webp.png"
+        alt="หน้าเลือกเครื่องมือออกแบบ EDA"
+        loading="eager"
+        onerror="this.style.display='none';console.error('ไม่พบภาพ EDA Tools:',this.src)"
+    >
+
+</div>
 
 </section>
 
@@ -160,7 +213,6 @@
             </p>
         </article>
 
-
         <article>
             <div class="ico">∑</div>
             <h3>คำนวณทางวิศวกรรม</h3>
@@ -170,7 +222,6 @@
             </p>
         </article>
 
-
         <article>
             <div class="ico">▤</div>
             <h3>BOQ และประมาณราคา</h3>
@@ -179,7 +230,6 @@
                 และข้อมูลสำหรับประเมินค่าใช้จ่าย
             </p>
         </article>
-
 
         <article>
             <div class="ico">▧</div>
@@ -200,148 +250,138 @@
 </section>
 
 
-<!-- PREVIEW SECTION -->
+<!-- REAL ENGINEERING IMAGE -->
 <section class="showcase" id="preview">
 
-    <div class="wrap">
+<div class="wrap">
 
-        <div class="heading">
+    <div class="heading">
+
+        <span class="eyebrow">REAL ENGINEERING WORK</span>
+
+        <h2>ตัวอย่างงานระบบวิศวกรรมสุขาภิบาล</h2>
+
+        <p>
+            ตัวอย่างงานติดตั้งระบบท่อสุขาภิบาลภายในอาคาร
+        </p>
+
+    </div>
+
+
+    <div class="preview">
+
+        <!-- IMAGE 2: SANITARY PIPING -->
+        <div class="mock">
+
+            <img
+                class="sanitary-preview"
+                src="./assets/sanitary_piping.jpg.jpg"
+                alt="ตัวอย่างการติดตั้งระบบท่อสุขาภิบาลภายในอาคาร"
+                loading="lazy"
+                onerror="this.style.display='none';console.error('ไม่พบภาพ Sanitary Piping:',this.src)"
+            >
+
+            <small>
+                ตัวอย่างงานติดตั้งระบบท่อสุขาภิบาล
+            </small>
+
+        </div>
+
+
+        <div class="preview-copy">
 
             <span class="eyebrow">
-                REAL ENGINEERING WORK
+                YOUR ENGINEERING WORKSPACE
             </span>
 
-            <h2>ตัวอย่างงานระบบวิศวกรรมสุขาภิบาล</h2>
+            <h3>
+                ออกแบบและคำนวณ<br>
+                งานระบบสุขาภิบาล
+            </h3>
 
             <p>
-                ตัวอย่างงานติดตั้งระบบท่อสุขาภิบาลภายในอาคาร
+                ช่วยจัดการข้อมูลการออกแบบและการคำนวณ
+                ทางวิศวกรรม ตั้งแต่งานระบบท่อ
+                การคำนวณปริมาณวัสดุ
+                ไปจนถึงการสรุปผลการออกแบบ
             </p>
 
         </div>
 
-
-        <div class="preview">
-
-            <!-- SANITARY PIPING IMAGE -->
-            <div class="mock">
-
-                <img
-                    src="./assets/sanitary_piping.jpg.jpg"
-                    alt="ภาพตัวอย่างงานติดตั้งระบบท่อสุขาภิบาลภายในอาคาร"
-                    class="sanitary-preview"
-                >
-
-                <small>
-                    ตัวอย่างงานติดตั้งระบบท่อสุขาภิบาล
-                </small>
-
-            </div>
-
-
-            <div class="preview-copy">
-
-                <span class="eyebrow">
-                    YOUR ENGINEERING WORKSPACE
-                </span>
-
-                <h3>
-                    ออกแบบและคำนวณ<br>
-                    งานระบบสุขาภิบาล
-                </h3>
-
-                <p>
-                    ช่วยจัดการข้อมูลการออกแบบและการคำนวณ
-                    ทางวิศวกรรม ตั้งแต่งานระบบท่อ
-                    การคำนวณปริมาณวัสดุ
-                    ไปจนถึงการสรุปผลการออกแบบ
-                </p>
-
-            </div>
-
-        </div>
-
     </div>
+
+</div>
 
 </section>
 
 
-<!-- DOWNLOAD SECTION -->
+<!-- DOWNLOAD -->
 <section class="download" id="download">
 
-    <div class="wrap download-inner">
+<div class="wrap download-inner">
 
-        <div>
+    <div>
 
-            <span class="eyebrow light">
-                GET THE LATEST VERSION
-            </span>
+        <span class="eyebrow light">
+            GET THE LATEST VERSION
+        </span>
 
-            <h2>
-                ดาวน์โหลด Engineering Design Assistant
-            </h2>
+        <h2>
+            ดาวน์โหลด Engineering Design Assistant
+        </h2>
 
-            <p>
-                ตัวติดตั้งสำหรับ Windows
-                จาก GitHub Releases
-            </p>
+        <p>
+            ตัวติดตั้งสำหรับ Windows
+            จาก GitHub Releases อย่างเป็นทางการ
+        </p>
 
-            <div class="meta">
-
-                <span id="version">
-                    กำลังตรวจสอบเวอร์ชัน…
-                </span>
-
-                <span id="size"></span>
-
-            </div>
-
-        </div>
-
-
-        <div class="download-action">
-
-            <a
-                id="download-button"
-                class="btn dl"
-                href="https://github.com/0623513755film-sudo/Engineering-Design-Assistant/releases/latest"
-                target="_blank"
-                rel="noopener"
-            >
-                ดาวน์โหลด EDA <span>↓</span>
-            </a>
-
-
-            <a
-                id="release-link"
-                class="release-link"
-                href="https://github.com/0623513755film-sudo/Engineering-Design-Assistant/releases"
-                target="_blank"
-                rel="noopener"
-            >
-                ดูรายละเอียด Release ↗
-            </a>
-
-
-            <p id="status" role="status">
-                กำลังเชื่อมต่อ GitHub Releases
-            </p>
-
+        <div class="meta">
+            <span id="version">กำลังตรวจสอบเวอร์ชัน…</span>
+            <span id="size"></span>
         </div>
 
     </div>
 
 
-    <div class="wrap requirements">
+    <div class="download-action">
 
-        <b>ความต้องการเบื้องต้น</b>
+        <a
+            id="download-button"
+            class="btn dl"
+            href="https://github.com/0623513755film-sudo/Engineering-Design-Assistant/releases/latest"
+            target="_blank"
+            rel="noopener"
+        >
+            ดาวน์โหลด EDA <span>↓</span>
+        </a>
 
-        <span>Windows 10 / 11</span>
+        <a
+            id="release-link"
+            class="release-link"
+            href="https://github.com/0623513755film-sudo/Engineering-Design-Assistant/releases"
+            target="_blank"
+            rel="noopener"
+        >
+            ดูรายละเอียด Release ↗
+        </a>
 
-        <span>พื้นที่ว่างสำหรับติดตั้งโปรแกรม</span>
-
-        <span>สิทธิ์ติดตั้งโปรแกรมบนเครื่อง</span>
+        <p id="status" role="status">
+            กำลังเชื่อมต่อ GitHub Releases
+        </p>
 
     </div>
+
+</div>
+
+
+<div class="wrap requirements">
+
+    <b>ความต้องการเบื้องต้น</b>
+    <span>Windows 10 / 11</span>
+    <span>พื้นที่ว่างสำหรับติดตั้งโปรแกรม</span>
+    <span>สิทธิ์ติดตั้งโปรแกรมบนเครื่อง</span>
+
+</div>
 
 </section>
 
@@ -351,9 +391,7 @@
 
     <div class="heading">
 
-        <span class="eyebrow">
-            RELEASE NOTES
-        </span>
+        <span class="eyebrow">RELEASE NOTES</span>
 
         <h2>เวอร์ชันและประวัติการอัปเดต</h2>
 
@@ -362,7 +400,6 @@
         </p>
 
     </div>
-
 
     <div id="release-list" class="release-list">
 
@@ -391,12 +428,10 @@
 
     </a>
 
-
     <span>
         © <span id="year"></span>
         Engineering Design Assistant
     </span>
-
 
     <a href="#download">
         ดาวน์โหลด EDA ↑
