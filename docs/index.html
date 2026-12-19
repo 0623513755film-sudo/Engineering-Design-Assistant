@@ -5,20 +5,48 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Engineering Design Assistant (EDA) | โปรแกรมออกแบบระบบวิศวกรรมสุขาภิบาล</title>
+<title>EDA | โปรแกรมคำนวณและออกแบบระบบสุขาภิบาล</title>
 
-<meta name="description" content="Engineering Design Assistant โปรแกรมช่วยคำนวณและออกแบบระบบวิศวกรรมสุขาภิบาล ระบบท่อระบายน้ำ ถังเก็บน้ำ ระบบน้ำเย็น และระบบน้ำเสีย">
-<meta name="keywords" content="Engineering Design Assistant, EDA, วิศวกรรมสุขาภิบาล, คำนวณท่อ, ออกแบบระบบท่อ, โปรแกรมวิศวกรรม">
-<meta name="robots" content="index,follow">
+<meta name="description" content="EDA (Engineering Design Assistant) โปรแกรมคำนวณระบบสุขาภิบาลและโปรแกรมออกแบบระบบสุขาภิบาล สำหรับงานวิศวกรรมอาคาร ครอบคลุมการคำนวณระบบท่อระบายน้ำ ถังเก็บน้ำ ระบบน้ำเย็น CW ระบบน้ำเสีย SW และระบบน้ำทิ้ง KW">
+
+<meta name="keywords" content="EDA, Eda, eda, Engineering Design Assistant, โปรแกรมคำนวณระบบสุขาภิบาล, โปรแกรมออกแบบระบบสุขาภิบาล, โปรแกรมคำนวณระบบท่อสุขาภิบาล, คำนวณระบบท่อสุขาภิบาล, วิศวกรรมสุขาภิบาล, โปรแกรมออกแบบระบบท่อ, คำนวณท่อระบายน้ำ, ออกแบบถังเก็บน้ำ, Sanitary Engineering">
+
+<meta name="author" content="Engineering Design Assistant">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#102b50">
 
+<link rel="canonical" href="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/">
+
 <meta property="og:type" content="website">
-<meta property="og:title" content="Engineering Design Assistant (EDA)">
-<meta property="og:description" content="โปรแกรมช่วยคำนวณและออกแบบระบบวิศวกรรมสุขาภิบาล">
-<meta property="og:image" content="./assets/eda_logo.png">
+<meta property="og:locale" content="th_TH">
+<meta property="og:site_name" content="Engineering Design Assistant">
+<meta property="og:title" content="EDA | โปรแกรมคำนวณและออกแบบระบบสุขาภิบาล">
+<meta property="og:description" content="รู้จัก EDA โปรแกรมคำนวณและออกแบบระบบสุขาภิบาลสำหรับงานวิศวกรรมอาคาร พร้อมเครื่องมือคำนวณระบบท่อ ถังเก็บน้ำ และระบบประกอบอาคาร">
+<meta property="og:url" content="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/">
+<meta property="og:image" content="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/assets/eda_logo.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EDA | โปรแกรมคำนวณและออกแบบระบบสุขาภิบาล">
+<meta name="twitter:description" content="โปรแกรมคำนวณและออกแบบระบบสุขาภิบาล Engineering Design Assistant">
+<meta name="twitter:image" content="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/assets/eda_logo.png">
 
 <link rel="icon" href="./assets/eda_logo.png" type="image/png">
 <link rel="apple-touch-icon" href="./assets/eda_logo.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Engineering Design Assistant",
+  "alternateName": "EDA",
+  "applicationCategory": "EngineeringApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "โปรแกรมคำนวณและออกแบบระบบสุขาภิบาล สำหรับงานวิศวกรรมอาคาร ครอบคลุมเครื่องมือคำนวณระบบท่อระบายน้ำ ถังเก็บน้ำ ระบบน้ำเย็น และระบบน้ำเสีย",
+  "url": "https://0623513755film-sudo.github.io/Engineering-Design-Assistant/",
+  "downloadUrl": "https://github.com/0623513755film-sudo/Engineering-Design-Assistant/releases/latest",
+  "image": "https://0623513755film-sudo.github.io/Engineering-Design-Assistant/assets/eda_logo.png"
+}
+</script>
 
 <style>
 :root {
@@ -39,13 +67,14 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 body {
   font-family: "Leelawadee UI", Tahoma, Arial, sans-serif;
   color: var(--text);
   background: #fff;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 a {
@@ -66,11 +95,12 @@ img {
 /* HEADER */
 
 .header {
-  height: 82px;
-  padding: 0 5%;
+  min-height: 82px;
+  padding: 12px 5%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 25px;
   border-bottom: 1px solid #edf0f4;
   background: white;
   position: sticky;
@@ -82,6 +112,7 @@ img {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .brand img {
@@ -92,7 +123,7 @@ img {
 
 .brand b {
   display: block;
-  font-size: 17px;
+  font-size: 16px;
 }
 
 .brand small {
@@ -104,12 +135,14 @@ img {
 
 nav {
   display: flex;
-  gap: 28px;
+  gap: 25px;
+  align-items: center;
 }
 
 nav a {
   font-size: 14px;
   color: #526174;
+  white-space: nowrap;
 }
 
 nav a:hover {
@@ -122,21 +155,21 @@ nav a:hover {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 65px;
+  gap: 60px;
   padding-top: 75px;
   padding-bottom: 85px;
 }
 
 .eyebrow {
   color: var(--blue);
-  letter-spacing: 3px;
+  letter-spacing: 2px;
   font-size: 12px;
   font-weight: bold;
 }
 
 .hero h1 {
   font-size: clamp(34px, 4.5vw, 56px);
-  line-height: 1.35;
+  line-height: 1.4;
   margin: 20px 0;
   color: var(--navy);
 }
@@ -150,7 +183,7 @@ nav a:hover {
   color: var(--muted);
   font-size: 16px;
   line-height: 2;
-  max-width: 580px;
+  max-width: 600px;
 }
 
 .actions {
@@ -161,13 +194,13 @@ nav a:hover {
 }
 
 .btn {
-  padding: 14px 25px;
+  padding: 13px 24px;
   border-radius: 10px;
   font-weight: bold;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   transition: .2s;
 }
 
@@ -219,6 +252,7 @@ nav a:hover {
   object-fit: cover;
   border-radius: 20px;
   box-shadow: 0 20px 50px #102b5020;
+  background: var(--light);
 }
 
 .float-card {
@@ -279,7 +313,7 @@ nav a:hover {
   margin-top: 5px;
 }
 
-/* FEATURES */
+/* SECTION */
 
 .section {
   padding-top: 85px;
@@ -292,7 +326,8 @@ nav a:hover {
 }
 
 .heading h2 {
-  font-size: 32px;
+  font-size: 30px;
+  line-height: 1.5;
   margin: 10px 0;
   color: var(--navy);
 }
@@ -301,6 +336,31 @@ nav a:hover {
   color: var(--muted);
   font-size: 15px;
 }
+
+/* SEO INTRO */
+
+.seo-intro {
+  max-width: 900px;
+  margin: 0 auto 50px;
+  padding: 30px;
+  background: var(--light);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.seo-intro h2 {
+  color: var(--navy);
+  font-size: 24px;
+  margin-bottom: 14px;
+}
+
+.seo-intro p {
+  color: #607087;
+  font-size: 15px;
+  line-height: 2;
+}
+
+/* FEATURES */
 
 .features {
   display: grid;
@@ -337,6 +397,7 @@ nav a:hover {
 
 .features h3 {
   font-size: 17px;
+  line-height: 1.6;
   margin-bottom: 12px;
   color: var(--navy);
 }
@@ -373,10 +434,11 @@ nav a:hover {
   border-radius: 16px;
   border: 1px solid #dce4ee;
   box-shadow: 0 15px 40px #102b5015;
+  background: white;
 }
 
 .preview-copy h3 {
-  font-size: 30px;
+  font-size: 28px;
   line-height: 1.5;
   margin: 15px 0;
   color: var(--navy);
@@ -385,6 +447,31 @@ nav a:hover {
 .preview-copy p {
   color: var(--muted);
   line-height: 2;
+}
+
+/* BENEFITS */
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.benefits article {
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+.benefits h3 {
+  color: var(--navy);
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.benefits p {
+  color: var(--muted);
+  font-size: 14px;
 }
 
 /* DOWNLOAD */
@@ -407,7 +494,7 @@ nav a:hover {
 }
 
 .download h2 {
-  font-size: 30px;
+  font-size: 28px;
   margin: 12px 0;
 }
 
@@ -418,6 +505,7 @@ nav a:hover {
 .meta {
   display: flex;
   gap: 15px;
+  flex-wrap: wrap;
   margin-top: 20px;
   color: #8edbff;
   font-size: 13px;
@@ -535,11 +623,14 @@ footer > a:last-child {
   .preview {
     grid-template-columns: 1fr;
   }
+
+  .benefits {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media(max-width: 650px) {
   .header {
-    height: auto;
     padding: 15px 5%;
     align-items: flex-start;
     flex-direction: column;
@@ -553,7 +644,6 @@ footer > a:last-child {
   }
 
   nav a {
-    white-space: nowrap;
     font-size: 12px;
   }
 
@@ -584,7 +674,15 @@ footer > a:last-child {
   }
 
   .heading h2 {
-    font-size: 25px;
+    font-size: 24px;
+  }
+
+  .seo-intro {
+    padding: 22px;
+  }
+
+  .seo-intro h2 {
+    font-size: 21px;
   }
 
   .download-inner {
@@ -600,25 +698,29 @@ footer > a:last-child {
     flex-direction: column;
     gap: 8px;
   }
+
+  .float-card {
+    right: 5px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
 <header class="header">
 
-<a class="brand" href="#home">
-<img src="./assets/eda_logo.png" alt="EDA Logo">
+<a class="brand" href="#home" aria-label="Engineering Design Assistant Home">
+<img src="./assets/eda_logo.png" alt="โลโก้ EDA Engineering Design Assistant">
 <span>
 <b>Engineering Design Assistant</b>
 <small>ENGINEERING SOFTWARE</small>
 </span>
 </a>
 
-<nav>
-<a href="#features">เครื่องมือออกแบบ</a>
+<nav aria-label="เมนูหลัก">
+<a href="#features">เครื่องมือคำนวณ</a>
+<a href="#about">เกี่ยวกับ EDA</a>
 <a href="#preview">ภาพตัวอย่าง</a>
 <a href="#download">ดาวน์โหลด</a>
 <a href="#versions">เวอร์ชัน</a>
@@ -629,6 +731,7 @@ footer > a:last-child {
 <main id="home">
 
 <!-- HERO -->
+
 <section class="hero wrap">
 
 <div class="hero-copy">
@@ -642,21 +745,22 @@ footer > a:last-child {
 </h1>
 
 <p>
-Engineering Design Assistant (EDA) โปรแกรมช่วยคำนวณและออกแบบระบบวิศวกรรมสุขาภิบาล ช่วยให้การทำงานด้านระบบท่อและระบบประกอบอาคารเป็นเรื่องง่ายและเป็นระบบมากขึ้น
+Engineering Design Assistant (EDA) คือโปรแกรมคำนวณและออกแบบระบบสุขาภิบาล สำหรับงานวิศวกรรมอาคาร ช่วยสนับสนุนการคำนวณระบบท่อ การออกแบบถังเก็บน้ำ และระบบประกอบอาคาร โดยรวบรวมเครื่องมือทางวิศวกรรมไว้ในโปรแกรมเดียว
 </p>
 
 <div class="actions">
 <a class="btn primary" href="#download">
 ดาวน์โหลดโปรแกรม ↓
 </a>
+
 <a class="btn secondary" href="#features">
-ดูเครื่องมือออกแบบ
+ดูเครื่องมือคำนวณ
 </a>
 </div>
 
 <div class="secure">
 <i></i>
-ดาวน์โหลดจาก GitHub Releases โดยตรง
+ดาวน์โหลดจาก GitHub Releases
 </div>
 
 </div>
@@ -666,8 +770,7 @@ Engineering Design Assistant (EDA) โปรแกรมช่วยคำนว
 <img
 class="hero-photo"
 src="./assets/sanitary_piping.jpg.jpg"
-alt="ภาพระบบท่อวิศวกรรมสุขาภิบาลภายในอาคาร"
-onerror="this.alt='ไม่พบภาพ sanitary_piping.jpg.jpg';this.style.background='#eaf0f6';"
+alt="ระบบท่อวิศวกรรมสุขาภิบาลภายในอาคาร"
 >
 
 <div class="float-card">
@@ -683,7 +786,8 @@ onerror="this.alt='ไม่พบภาพ sanitary_piping.jpg.jpg';this.style.
 </section>
 
 <!-- PROGRAM INFORMATION -->
-<section class="facts">
+
+<section class="facts" aria-label="ข้อมูลโปรแกรม">
 
 <div>
 <small>ชื่อโปรแกรม</small>
@@ -691,8 +795,8 @@ onerror="this.alt='ไม่พบภาพ sanitary_piping.jpg.jpg';this.style.
 </div>
 
 <div>
-<small>ประเภทงาน</small>
-<b>Sanitary Engineering</b>
+<small>ชื่อย่อ</small>
+<b>EDA</b>
 </div>
 
 <div>
@@ -707,16 +811,37 @@ onerror="this.alt='ไม่พบภาพ sanitary_piping.jpg.jpg';this.style.
 
 </section>
 
-<!-- FEATURES -->
-<section class="section wrap" id="features">
+<!-- ABOUT EDA / SEO CONTENT -->
 
-<div class="heading">
+<section class="section wrap" id="about">
 
-<span class="eyebrow">WHAT YOU CAN DO</span>
+<div class="seo-intro">
 
-<h2>เครื่องมือสำหรับงานวิศวกรรมสุขาภิบาล</h2>
+<h2>EDA โปรแกรมคำนวณและออกแบบระบบสุขาภิบาล</h2>
 
-<p>รวมเครื่องมือช่วยคำนวณและออกแบบระบบวิศวกรรมไว้ในพื้นที่ทำงานเดียว</p>
+<p>
+EDA หรือ Engineering Design Assistant เป็นโปรแกรมออกแบบระบบสุขาภิบาลและโปรแกรมคำนวณระบบสุขาภิบาลที่พัฒนาขึ้นเพื่อสนับสนุนงานวิศวกรรมอาคาร โดยเน้นการคำนวณและออกแบบระบบท่อสุขาภิบาล รวมถึงระบบประกอบอาคารที่เกี่ยวข้อง
+</p>
+
+<p>
+โปรแกรมรวบรวมเครื่องมือสำหรับคำนวณขนาดท่อระบายน้ำ การออกแบบถังเก็บน้ำ การคำนวณขนาดท่อน้ำเย็น (CW) และการคำนวณระบบท่อน้ำเสีย (SW) และน้ำทิ้ง (KW) ช่วยให้การทำงานด้านวิศวกรรมสุขาภิบาลมีความสะดวกและเป็นระบบมากขึ้น
+</p>
+
+<p>
+สำหรับวิศวกร นักออกแบบระบบอาคาร นักศึกษา และผู้ที่ทำงานเกี่ยวข้องกับระบบสุขาภิบาล EDA เป็นเครื่องมือช่วยคำนวณและจัดเตรียมข้อมูลประกอบการออกแบบระบบวิศวกรรม
+</p>
+
+</div>
+
+<div class="heading" id="features">
+
+<span class="eyebrow">ENGINEERING CALCULATION TOOLS</span>
+
+<h2>เครื่องมือคำนวณระบบสุขาภิบาลใน EDA</h2>
+
+<p>
+รวมเครื่องมือคำนวณและออกแบบระบบวิศวกรรมสุขาภิบาลไว้ในพื้นที่ทำงานเดียว
+</p>
 
 </div>
 
@@ -726,7 +851,7 @@ onerror="this.alt='ไม่พบภาพ sanitary_piping.jpg.jpg';this.style.
 <div class="ico">⌁</div>
 <h3>คำนวณขนาดท่อระบายน้ำ</h3>
 <p>
-คำนวณขนาดท่อระบายน้ำฝนและปริมาณน้ำไหลตามหลักการออกแบบทางวิศวกรรม
+เครื่องมือคำนวณขนาดท่อระบายน้ำฝนและปริมาณน้ำไหล เพื่อใช้ประกอบการออกแบบระบบระบายน้ำภายในโครงการ
 </p>
 </article>
 
@@ -734,7 +859,7 @@ onerror="this.alt='ไม่พบภาพ sanitary_piping.jpg.jpg';this.style.
 <div class="ico">∑</div>
 <h3>ออกแบบถังเก็บน้ำ</h3>
 <p>
-คำนวณปริมาตรถังน้ำดีและถังบำบัดหรือกักเก็บน้ำเสียตามความต้องการใช้งาน
+เครื่องมือคำนวณปริมาตรถังเก็บน้ำดีและถังบำบัดหรือกักเก็บน้ำเสีย เพื่อประกอบการกำหนดความจุของถัง
 </p>
 </article>
 
@@ -742,7 +867,7 @@ onerror="this.alt='ไม่พบภาพ sanitary_piping.jpg.jpg';this.style.
 <div class="ico">▤</div>
 <h3>คำนวณขนาดท่อน้ำเย็น (CW)</h3>
 <p>
-คำนวณขนาดท่อระบบน้ำเย็นและอัตราการไหลสำหรับงานระบบภายในอาคาร
+เครื่องมือคำนวณขนาดท่อระบบน้ำเย็นและอัตราการไหล สำหรับงานออกแบบระบบจ่ายน้ำภายในอาคาร
 </p>
 </article>
 
@@ -750,27 +875,34 @@ onerror="this.alt='ไม่พบภาพ sanitary_piping.jpg.jpg';this.style.
 <div class="ico">▧</div>
 <h3>คำนวณขนาดท่อ SW / KW</h3>
 <p>
-คำนวณขนาดท่อระบบระบายน้ำเสียและระบบน้ำทิ้งจากการใช้งานภายในอาคาร
+เครื่องมือคำนวณขนาดท่อระบบน้ำเสีย (SW) และระบบน้ำทิ้ง (KW) สำหรับงานระบบสุขาภิบาลภายในอาคาร
 </p>
 </article>
 
 </div>
 
 <p class="note">
-ความสามารถในการใช้งานขึ้นอยู่กับโมดูลและเวอร์ชันของโปรแกรมที่เผยแพร่
+รายละเอียดความสามารถขึ้นอยู่กับโมดูลและเวอร์ชันของโปรแกรมที่เผยแพร่
 </p>
 
 </section>
 
-<!-- PREVIEW IMAGE -->
+<!-- PREVIEW -->
+
 <section class="showcase" id="preview">
 
 <div class="wrap">
 
 <div class="heading">
+
 <span class="eyebrow">WORKSPACE PREVIEW</span>
-<h2>พื้นที่ทำงานของ EDA</h2>
-<p>ตัวอย่างเครื่องมือออกแบบและคำนวณภายในโปรแกรม</p>
+
+<h2>ตัวอย่างหน้าจอโปรแกรม EDA</h2>
+
+<p>
+ภาพตัวอย่างพื้นที่ทำงานและเครื่องมือคำนวณระบบวิศวกรรมสุขาภิบาล
+</p>
+
 </div>
 
 <div class="preview">
@@ -778,9 +910,8 @@ onerror="this.alt='ไม่พบภาพ sanitary_piping.jpg.jpg';this.style.
 <img
 class="preview-image"
 src="./assets/eda_tools_preview.webp.png"
-alt="ตัวอย่างเครื่องมือออกแบบระบบวิศวกรรมสุขาภิบาลใน EDA"
-onerror="this.alt='ไม่พบภาพ eda_tools_preview.webp.png';this.style.background='#eaf0f6';"
-/>
+alt="ภาพตัวอย่างเครื่องมือคำนวณและออกแบบระบบสุขาภิบาลในโปรแกรม EDA"
+>
 
 <div class="preview-copy">
 
@@ -792,7 +923,7 @@ onerror="this.alt='ไม่พบภาพ eda_tools_preview.webp.png';this.sty
 </h3>
 
 <p>
-ออกแบบและคำนวณระบบวิศวกรรมสุขาภิบาลได้อย่างเป็นระบบ ตั้งแต่การคำนวณขนาดท่อ การออกแบบถังเก็บน้ำ ไปจนถึงระบบน้ำเย็นและระบบระบายน้ำเสีย
+EDA ช่วยรวบรวมเครื่องมือคำนวณงานวิศวกรรมสุขาภิบาลไว้ในพื้นที่ทำงานเดียว ตั้งแต่การคำนวณระบบท่อระบายน้ำ การออกแบบถังเก็บน้ำ ไปจนถึงการคำนวณระบบน้ำเย็นและระบบท่อระบายน้ำเสีย
 </p>
 
 </div>
@@ -803,7 +934,51 @@ onerror="this.alt='ไม่พบภาพ eda_tools_preview.webp.png';this.sty
 
 </section>
 
+<!-- BENEFITS -->
+
+<section class="section wrap">
+
+<div class="heading">
+
+<span class="eyebrow">WHY EDA</span>
+
+<h2>ทำไมจึงควรใช้ Engineering Design Assistant</h2>
+
+<p>
+เครื่องมือช่วยสนับสนุนกระบวนการทำงานด้านวิศวกรรมสุขาภิบาล
+</p>
+
+</div>
+
+<div class="benefits">
+
+<article>
+<h3>รวมเครื่องมือไว้ในที่เดียว</h3>
+<p>
+รวบรวมเครื่องมือคำนวณระบบสุขาภิบาลหลายประเภทไว้ในโปรแกรมเดียว ลดความยุ่งยากในการสลับใช้งานเครื่องมือหลายชุด
+</p>
+</article>
+
+<article>
+<h3>สนับสนุนงานออกแบบ</h3>
+<p>
+ช่วยคำนวณและจัดเตรียมข้อมูลที่เกี่ยวข้องกับการออกแบบระบบท่อและระบบประกอบอาคาร
+</p>
+</article>
+
+<article>
+<h3>ออกแบบเพื่อการใช้งานบน Windows</h3>
+<p>
+ใช้งานผ่านโปรแกรมบนระบบปฏิบัติการ Windows โดยดาวน์โหลดตัวติดตั้งจากหน้าเผยแพร่เวอร์ชันของ EDA
+</p>
+</article>
+
+</div>
+
+</section>
+
 <!-- DOWNLOAD -->
+
 <section class="download" id="download">
 
 <div class="wrap download-inner">
@@ -812,10 +987,10 @@ onerror="this.alt='ไม่พบภาพ eda_tools_preview.webp.png';this.sty
 
 <span class="eyebrow light">GET THE LATEST VERSION</span>
 
-<h2>ดาวน์โหลด Engineering Design Assistant</h2>
+<h2>ดาวน์โหลดโปรแกรม EDA</h2>
 
 <p>
-ดาวน์โหลดตัวติดตั้งสำหรับ Windows จาก GitHub Releases
+ดาวน์โหลด Engineering Design Assistant โปรแกรมคำนวณและออกแบบระบบสุขาภิบาลสำหรับ Windows
 </p>
 
 <div class="meta">
@@ -832,7 +1007,7 @@ id="download-button"
 class="btn dl"
 href="https://github.com/0623513755film-sudo/Engineering-Design-Assistant/releases/latest"
 target="_blank"
-rel="noopener"
+rel="noopener noreferrer"
 >
 ดาวน์โหลด EDA ↓
 </a>
@@ -842,12 +1017,12 @@ class="release-link"
 id="release-link"
 href="https://github.com/0623513755film-sudo/Engineering-Design-Assistant/releases"
 target="_blank"
-rel="noopener"
+rel="noopener noreferrer"
 >
 ดูรายละเอียด Release ↗
 </a>
 
-<p id="status" role="status">
+<p id="status" role="status" aria-live="polite">
 กำลังเชื่อมต่อ GitHub Releases
 </p>
 
@@ -856,21 +1031,30 @@ rel="noopener"
 </div>
 
 <div class="wrap requirements">
+
 <b>ความต้องการเบื้องต้น</b>
 <span>Windows 10 / 11</span>
 <span>พื้นที่ว่างสำหรับติดตั้งโปรแกรม</span>
 <span>สิทธิ์ติดตั้งโปรแกรมบนเครื่อง</span>
+
 </div>
 
 </section>
 
 <!-- VERSION HISTORY -->
+
 <section class="section wrap" id="versions">
 
 <div class="heading">
+
 <span class="eyebrow">RELEASE NOTES</span>
-<h2>เวอร์ชันและประวัติการอัปเดต</h2>
-<p>ข้อมูลดึงจาก GitHub Releases โดยอัตโนมัติ</p>
+
+<h2>เวอร์ชันและประวัติการอัปเดต EDA</h2>
+
+<p>
+ตรวจสอบเวอร์ชันล่าสุดและรายละเอียดการปรับปรุงโปรแกรมจาก GitHub Releases
+</p>
+
 </div>
 
 <div id="release-list" class="release-list">
@@ -882,10 +1066,11 @@ rel="noopener"
 </main>
 
 <!-- FOOTER -->
+
 <footer>
 
 <a class="brand" href="#home">
-<img src="./assets/eda_logo.png" alt="EDA Logo">
+<img src="./assets/eda_logo.png" alt="โลโก้ Engineering Design Assistant">
 <span>
 <b>Engineering Design Assistant</b>
 <small>ENGINEERING SOFTWARE</small>
@@ -901,6 +1086,7 @@ rel="noopener"
 </footer>
 
 <!-- JAVASCRIPT -->
+
 <script>
 
 const GITHUB_API =
@@ -919,6 +1105,7 @@ const size = document.getElementById("size");
 const status = document.getElementById("status");
 const list = document.getElementById("release-list");
 const button = document.getElementById("download-button");
+const releaseLink = document.getElementById("release-link");
 
 try {
 
@@ -939,18 +1126,25 @@ const latest = releases[0];
 version.textContent = latest.tag_name || "Latest Version";
 
 button.href = latest.html_url || RELEASE_PAGE;
+releaseLink.href = latest.html_url || RELEASE_PAGE;
 
-const exe = latest.assets.find(asset =>
+const exe = (latest.assets || []).find(asset =>
 asset.name.toLowerCase().endsWith(".exe")
 );
 
 if (exe) {
+
 size.textContent =
 "ขนาดไฟล์ " +
 (exe.size / 1024 / 1024).toFixed(2) +
 " MB";
 
 button.href = exe.browser_download_url;
+
+} else {
+
+size.textContent = "ดูไฟล์ติดตั้งใน GitHub Releases";
+
 }
 
 status.textContent = "พร้อมดาวน์โหลดเวอร์ชันล่าสุด";
@@ -966,19 +1160,22 @@ const title = document.createElement("h3");
 title.textContent = release.tag_name || "Version";
 
 const date = document.createElement("small");
+
 date.textContent =
 release.published_at
 ? new Date(release.published_at).toLocaleDateString("th-TH")
 : "";
 
 const description = document.createElement("p");
+
 description.textContent =
 release.body || "ไม่มีรายละเอียดการอัปเดต";
 
 const link = document.createElement("a");
+
 link.href = release.html_url;
 link.target = "_blank";
-link.rel = "noopener";
+link.rel = "noopener noreferrer";
 link.textContent = "ดูรายละเอียดเวอร์ชัน ↗";
 
 item.append(title, date, description, link);
@@ -995,13 +1192,15 @@ status.textContent =
 "ไม่สามารถโหลดข้อมูลอัตโนมัติได้ กรุณาเปิดหน้า Releases";
 
 button.href = RELEASE_PAGE;
+releaseLink.href = RELEASE_PAGE;
 
 list.innerHTML = "";
 
 const message = document.createElement("p");
+
 message.className = "loading";
 message.textContent =
-"ไม่สามารถโหลดประวัติเวอร์ชันได้ในขณะนี้";
+"ไม่สามารถโหลดประวัติเวอร์ชันได้ในขณะนี้ กรุณาตรวจสอบข้อมูลที่ GitHub Releases";
 
 list.appendChild(message);
 
