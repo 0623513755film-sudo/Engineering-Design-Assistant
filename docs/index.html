@@ -1,1215 +1,1162 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>EDA | โปรแกรมคำนวณและออกแบบระบบสุขาภิบาล</title>
-
-<meta name="description" content="EDA (Engineering Design Assistant) โปรแกรมคำนวณระบบสุขาภิบาลและโปรแกรมออกแบบระบบสุขาภิบาล สำหรับงานวิศวกรรมอาคาร ครอบคลุมการคำนวณระบบท่อระบายน้ำ ถังเก็บน้ำ ระบบน้ำเย็น CW ระบบน้ำเสีย SW และระบบน้ำทิ้ง KW">
-
-<meta name="keywords" content="EDA, Eda, eda, Engineering Design Assistant, โปรแกรมคำนวณระบบสุขาภิบาล, โปรแกรมออกแบบระบบสุขาภิบาล, โปรแกรมคำนวณระบบท่อสุขาภิบาล, คำนวณระบบท่อสุขาภิบาล, วิศวกรรมสุขาภิบาล, โปรแกรมออกแบบระบบท่อ, คำนวณท่อระบายน้ำ, ออกแบบถังเก็บน้ำ, Sanitary Engineering">
-
-<meta name="author" content="Engineering Design Assistant">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#102b50">
-
-<link rel="canonical" href="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/">
-
-<meta property="og:type" content="website">
-<meta property="og:locale" content="th_TH">
-<meta property="og:site_name" content="Engineering Design Assistant">
-<meta property="og:title" content="EDA | โปรแกรมคำนวณและออกแบบระบบสุขาภิบาล">
-<meta property="og:description" content="รู้จัก EDA โปรแกรมคำนวณและออกแบบระบบสุขาภิบาลสำหรับงานวิศวกรรมอาคาร พร้อมเครื่องมือคำนวณระบบท่อ ถังเก็บน้ำ และระบบประกอบอาคาร">
-<meta property="og:url" content="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/">
-<meta property="og:image" content="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/assets/eda_logo.png">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="EDA | โปรแกรมคำนวณและออกแบบระบบสุขาภิบาล">
-<meta name="twitter:description" content="โปรแกรมคำนวณและออกแบบระบบสุขาภิบาล Engineering Design Assistant">
-<meta name="twitter:image" content="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/assets/eda_logo.png">
-
-<link rel="icon" href="./assets/eda_logo.png" type="image/png">
-<link rel="apple-touch-icon" href="./assets/eda_logo.png">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Engineering Design Assistant",
-  "alternateName": "EDA",
-  "applicationCategory": "EngineeringApplication",
-  "operatingSystem": "Windows 10, Windows 11",
-  "description": "โปรแกรมคำนวณและออกแบบระบบสุขาภิบาล สำหรับงานวิศวกรรมอาคาร ครอบคลุมเครื่องมือคำนวณระบบท่อระบายน้ำ ถังเก็บน้ำ ระบบน้ำเย็น และระบบน้ำเสีย",
-  "url": "https://0623513755film-sudo.github.io/Engineering-Design-Assistant/",
-  "downloadUrl": "https://github.com/0623513755film-sudo/Engineering-Design-Assistant/releases/latest",
-  "image": "https://0623513755film-sudo.github.io/Engineering-Design-Assistant/assets/eda_logo.png"
-}
-</script>
-
-<style>
-:root {
-  --navy: #102b50;
-  --blue: #216bc1;
-  --cyan: #38bde5;
-  --text: #18304d;
-  --muted: #718096;
-  --border: #e1e7ee;
-  --light: #f5f8fc;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 100px;
-}
-
-body {
-  font-family: "Leelawadee UI", Tahoma, Arial, sans-serif;
-  color: var(--text);
-  background: #fff;
-  line-height: 1.8;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-.wrap {
-  width: min(1200px, 90%);
-  margin: auto;
-}
-
-/* HEADER */
-
-.header {
-  min-height: 82px;
-  padding: 12px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
-  border-bottom: 1px solid #edf0f4;
-  background: white;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
-}
-
-.brand img {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-}
-
-.brand b {
-  display: block;
-  font-size: 16px;
-}
-
-.brand small {
-  display: block;
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: var(--muted);
-}
-
-nav {
-  display: flex;
-  gap: 25px;
-  align-items: center;
-}
-
-nav a {
-  font-size: 14px;
-  color: #526174;
-  white-space: nowrap;
-}
-
-nav a:hover {
-  color: var(--blue);
-}
-
-/* HERO */
-
-.hero {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 60px;
-  padding-top: 75px;
-  padding-bottom: 85px;
-}
-
-.eyebrow {
-  color: var(--blue);
-  letter-spacing: 2px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.hero h1 {
-  font-size: clamp(34px, 4.5vw, 56px);
-  line-height: 1.4;
-  margin: 20px 0;
-  color: var(--navy);
-}
-
-.hero h1 em {
-  font-style: normal;
-  color: var(--blue);
-}
-
-.hero-copy > p {
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 2;
-  max-width: 600px;
-}
-
-.actions {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-top: 30px;
-}
-
-.btn {
-  padding: 13px 24px;
-  border-radius: 10px;
-  font-weight: bold;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  transition: .2s;
-}
-
-.primary {
-  background: var(--blue);
-  color: white;
-  box-shadow: 0 8px 20px #216bc126;
-}
-
-.primary:hover {
-  background: var(--navy);
-  transform: translateY(-2px);
-}
-
-.secondary {
-  border: 1px solid var(--border);
-  color: var(--text);
-}
-
-.secondary:hover {
-  border-color: var(--blue);
-  color: var(--blue);
-}
-
-.secure {
-  margin-top: 22px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.secure i {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background: #22ad76;
-  border-radius: 50%;
-  margin-right: 7px;
-}
-
-/* HERO IMAGE */
-
-.hero-visual {
-  position: relative;
-}
-
-.hero-photo {
-  width: 100%;
-  height: 390px;
-  object-fit: cover;
-  border-radius: 20px;
-  box-shadow: 0 20px 50px #102b5020;
-  background: var(--light);
-}
-
-.float-card {
-  position: absolute;
-  bottom: -22px;
-  right: -15px;
-  background: white;
-  border-radius: 15px;
-  padding: 17px 22px;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  box-shadow: 0 10px 35px #00000018;
-}
-
-.float-card > span {
-  background: #eaf3ff;
-  color: var(--blue);
-  padding: 10px 14px;
-  border-radius: 10px;
-  font-size: 22px;
-}
-
-.float-card b {
-  display: block;
-  font-size: 14px;
-}
-
-.float-card small {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-/* FACTS */
-
-.facts {
-  background: var(--navy);
-  color: white;
-  padding: 30px 5%;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 25px;
-}
-
-.facts div {
-  text-align: center;
-}
-
-.facts small {
-  display: block;
-  color: #a8bed5;
-  font-size: 12px;
-}
-
-.facts b {
-  display: block;
-  font-size: 14px;
-  margin-top: 5px;
-}
-
-/* SECTION */
-
-.section {
-  padding-top: 85px;
-  padding-bottom: 85px;
-}
-
-.heading {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.heading h2 {
-  font-size: 30px;
-  line-height: 1.5;
-  margin: 10px 0;
-  color: var(--navy);
-}
-
-.heading p {
-  color: var(--muted);
-  font-size: 15px;
-}
-
-/* SEO INTRO */
-
-.seo-intro {
-  max-width: 900px;
-  margin: 0 auto 50px;
-  padding: 30px;
-  background: var(--light);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-}
-
-.seo-intro h2 {
-  color: var(--navy);
-  font-size: 24px;
-  margin-bottom: 14px;
-}
-
-.seo-intro p {
-  color: #607087;
-  font-size: 15px;
-  line-height: 2;
-}
-
-/* FEATURES */
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-}
-
-.features article {
-  padding: 27px 23px;
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  background: white;
-  transition: .25s;
-}
-
-.features article:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 30px #102b5010;
-  border-color: #b9d3f2;
-}
-
-.ico {
-  width: 50px;
-  height: 50px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #eaf3ff;
-  color: var(--blue);
-  font-size: 25px;
-  margin-bottom: 18px;
-}
-
-.features h3 {
-  font-size: 17px;
-  line-height: 1.6;
-  margin-bottom: 12px;
-  color: var(--navy);
-}
-
-.features p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-.note {
-  text-align: center;
-  margin-top: 28px;
-  font-size: 12px;
-  color: #9aa5b1;
-}
-
-/* PREVIEW */
-
-.showcase {
-  padding: 80px 0;
-  background: var(--light);
-}
-
-.preview {
-  display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  align-items: center;
-  gap: 55px;
-}
-
-.preview-image {
-  width: 100%;
-  border-radius: 16px;
-  border: 1px solid #dce4ee;
-  box-shadow: 0 15px 40px #102b5015;
-  background: white;
-}
-
-.preview-copy h3 {
-  font-size: 28px;
-  line-height: 1.5;
-  margin: 15px 0;
-  color: var(--navy);
-}
-
-.preview-copy p {
-  color: var(--muted);
-  line-height: 2;
-}
-
-/* BENEFITS */
-
-.benefits {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.benefits article {
-  padding: 25px;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-}
-
-.benefits h3 {
-  color: var(--navy);
-  font-size: 17px;
-  margin-bottom: 10px;
-}
-
-.benefits p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-/* DOWNLOAD */
-
-.download {
-  background: var(--navy);
-  color: white;
-  padding: 75px 0 35px;
-}
-
-.download-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 35px;
-}
-
-.light {
-  color: #83caff;
-}
-
-.download h2 {
-  font-size: 28px;
-  margin: 12px 0;
-}
-
-.download-inner p {
-  color: #b5c8dc;
-}
-
-.meta {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-  color: #8edbff;
-  font-size: 13px;
-}
-
-.download-action {
-  min-width: 220px;
-  text-align: center;
-}
-
-.dl {
-  background: #2a9be8;
-  color: white;
-  width: 100%;
-}
-
-.dl:hover {
-  background: #1684cf;
-}
-
-.release-link {
-  display: block;
-  color: #9bdfff;
-  font-size: 13px;
-  margin-top: 15px;
-}
-
-#status {
-  margin-top: 10px;
-  font-size: 11px;
-  color: #a9bfd5;
-}
-
-.requirements {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 25px;
-  border-top: 1px solid #ffffff20;
-  margin-top: 45px;
-  padding-top: 25px;
-  font-size: 12px;
-  color: #c4d5e6;
-}
-
-/* VERSIONS */
-
-.release-list {
-  display: grid;
-  gap: 15px;
-}
-
-.release-item {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
-}
-
-.release-item h3 {
-  color: var(--blue);
-  font-size: 17px;
-}
-
-.release-item p {
-  white-space: pre-line;
-  color: var(--muted);
-  font-size: 14px;
-  margin-top: 8px;
-}
-
-.release-item a {
-  display: inline-block;
-  color: var(--blue);
-  font-size: 13px;
-  margin-top: 10px;
-}
-
-.loading {
-  text-align: center;
-  color: var(--muted);
-}
-
-/* FOOTER */
-
-footer {
-  border-top: 1px solid var(--border);
-  padding: 25px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-footer > span,
-footer > a:last-child {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 900px) {
-  .hero {
-    gap: 30px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Engineering Design Assistant (EDA) | โปรแกรมคำนวณระบบสุขาภิบาล</title>
+
+  <meta name="description" content="Engineering Design Assistant (EDA) โปรแกรมคำนวณและออกแบบระบบสุขาภิบาลสำหรับงานวิศวกรรมอาคาร คำนวณท่อระบายน้ำ ถังเก็บน้ำ ระบบน้ำเย็น และระบบน้ำเสีย">
+  <meta name="keywords" content="EDA, Eda, eda, Engineering Design Assistant, โปรแกรมคำนวณระบบสุขาภิบาล, โปรแกรมออกแบบระบบสุขาภิบาล, คำนวณระบบท่อสุขาภิบาล, โปรแกรมคำนวณท่อระบายน้ำ, วิศวกรรมสุขาภิบาล, Sanitary Engineering">
+  <meta name="author" content="Engineering Design Assistant">
+  <meta name="application-name" content="Engineering Design Assistant (EDA)">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#102b50">
+
+  <link rel="canonical" href="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/">
+  <link rel="icon" type="image/png" href="./assets/eda_logo.png">
+  <link rel="apple-touch-icon" href="./assets/eda_logo.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:site_name" content="Engineering Design Assistant (EDA)">
+  <meta property="og:title" content="Engineering Design Assistant (EDA)">
+  <meta property="og:description" content="โปรแกรมคำนวณและออกแบบระบบวิศวกรรมสุขาภิบาลสำหรับงานวิศวกรรมอาคาร">
+  <meta property="og:url" content="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/">
+  <meta property="og:image" content="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/assets/eda_logo.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Engineering Design Assistant (EDA)">
+  <meta name="twitter:description" content="โปรแกรมคำนวณและออกแบบระบบสุขาภิบาล">
+  <meta name="twitter:image" content="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/assets/eda_logo.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Engineering Design Assistant (EDA)",
+    "alternateName": ["EDA", "Eda", "eda"],
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "description": "โปรแกรมคำนวณและออกแบบระบบสุขาภิบาลสำหรับงานวิศวกรรมอาคาร",
+    "url": "https://0623513755film-sudo.github.io/Engineering-Design-Assistant/",
+    "downloadUrl": "https://github.com/0623513755film-sudo/Engineering-Design-Assistant/releases/latest",
+    "image": "https://0623513755film-sudo.github.io/Engineering-Design-Assistant/assets/eda_logo.png"
   }
+  </script>
 
-  .features {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  <style>
+    :root {
+      --navy: #102b50;
+      --blue: #216bc1;
+      --cyan: #38bde5;
+      --light: #f3f7fc;
+      --text: #26364a;
+      --muted: #68788b;
+      --white: #ffffff;
+      --border: #e2eaf3;
+      --shadow: 0 12px 35px rgba(16,43,80,.09);
+    }
 
-  .facts {
-    grid-template-columns: repeat(2, 1fr);
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  .preview {
-    grid-template-columns: 1fr;
-  }
+    html {
+      scroll-behavior: smooth;
+    }
 
-  .benefits {
-    grid-template-columns: 1fr;
-  }
-}
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
 
-@media(max-width: 650px) {
-  .header {
-    padding: 15px 5%;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
-  }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-  nav {
-    width: 100%;
-    gap: 17px;
-    overflow-x: auto;
-  }
+    img {
+      max-width: 100%;
+      display: block;
+    }
 
-  nav a {
-    font-size: 12px;
-  }
+    .container {
+      width: min(1160px, 92%);
+      margin: auto;
+    }
 
-  .hero {
-    grid-template-columns: 1fr;
-    padding-top: 45px;
-    gap: 45px;
-  }
+    /* HEADER */
 
-  .hero-photo {
-    height: 280px;
-  }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
 
-  .hero h1 {
-    font-size: 36px;
-  }
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
 
-  .features {
-    grid-template-columns: 1fr;
-  }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+    }
 
-  .facts {
-    gap: 20px 10px;
-  }
+    .brand img {
+      width: 45px;
+      height: 45px;
+      object-fit: contain;
+    }
 
-  .facts b {
-    font-size: 12px;
-  }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #43556c;
+    }
 
-  .heading h2 {
-    font-size: 24px;
-  }
+    nav a:hover {
+      color: var(--blue);
+    }
 
-  .seo-intro {
-    padding: 22px;
-  }
+    .nav-download {
+      background: var(--blue);
+      color: white;
+      padding: 10px 19px;
+      border-radius: 9px;
+    }
 
-  .seo-intro h2 {
-    font-size: 21px;
-  }
+    .nav-download:hover {
+      background: var(--navy);
+      color: white;
+    }
 
-  .download-inner {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+    /* HERO */
 
-  .download-action {
-    width: 100%;
-  }
+    .hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(56,189,229,.17), transparent 28%),
+        linear-gradient(135deg, #102b50 0%, #164b83 65%, #216bc1 100%);
+      color: white;
+      padding: 85px 0;
+      overflow: hidden;
+    }
 
-  .requirements {
-    flex-direction: column;
-    gap: 8px;
-  }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 55px;
+    }
 
-  .float-card {
-    right: 5px;
-  }
-}
-</style>
+    .hero-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 22px;
+      color: #d9f4ff;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.5vw, 52px);
+      line-height: 1.35;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--cyan);
+    }
+
+    .hero p {
+      color: #dceafa;
+      font-size: 16px;
+      max-width: 570px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 13px 23px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: var(--navy);
+    }
+
+    .btn-primary:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      color: white;
+      border: 1px solid rgba(255,255,255,.55);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,.12);
+    }
+
+    .hero-image {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 0 25px 60px rgba(0,0,0,.2);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 13px;
+    }
+
+    /* COMMON SECTIONS */
+
+    section {
+      padding: 78px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 45px;
+    }
+
+    .section-heading .eyebrow {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .section-heading h2 {
+      font-size: 32px;
+      color: var(--navy);
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* INTRO */
+
+    .intro {
+      background: var(--light);
+    }
+
+    .intro-content {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .intro-content h2 {
+      color: var(--navy);
+      font-size: 27px;
+      margin-bottom: 17px;
+    }
+
+    .intro-content p {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    /* FEATURES */
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 22px;
+      background: white;
+      transition: .25s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: #b9d7f5;
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      background: #eaf4ff;
+      color: var(--blue);
+      font-size: 25px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .feature-card h3 {
+      font-size: 17px;
+      color: var(--navy);
+      margin-bottom: 9px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* SHOWCASE */
+
+    .showcase {
+      background: var(--light);
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .showcase-image {
+      background: white;
+      padding: 12px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .showcase-image img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .showcase-text h2 {
+      color: var(--navy);
+      font-size: 30px;
+      margin-bottom: 18px;
+    }
+
+    .showcase-text p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .check-list {
+      list-style: none;
+      margin-top: 20px;
+    }
+
+    .check-list li {
+      margin: 10px 0;
+      color: #40546b;
+      font-size: 15px;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      color: #159b71;
+      font-weight: 800;
+      margin-right: 10px;
+    }
+
+    /* BENEFITS */
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .benefit-card {
+      padding: 25px;
+      border-radius: 13px;
+      background: #f7faff;
+      border: 1px solid var(--border);
+    }
+
+    .benefit-card h3 {
+      color: var(--navy);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .benefit-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* DOWNLOAD */
+
+    .download-section {
+      background: linear-gradient(135deg, #102b50, #1d5d9d);
+      color: white;
+    }
+
+    .download-box {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .download-box h2 {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .download-box > p {
+      color: #d8e8f8;
+      margin-bottom: 28px;
+    }
+
+    .download-card {
+      background: white;
+      color: var(--text);
+      border-radius: 15px;
+      padding: 25px;
+      text-align: left;
+      margin: 25px 0;
+      box-shadow: 0 15px 40px rgba(0,0,0,.15);
+    }
+
+    .download-card h3 {
+      color: var(--navy);
+      margin-bottom: 15px;
+    }
+
+    .download-info {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .info-item {
+      background: var(--light);
+      padding: 13px;
+      border-radius: 8px;
+    }
+
+    .info-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .info-item strong {
+      color: var(--navy);
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .download-main {
+      width: 100%;
+      background: var(--blue);
+      color: white;
+      border: 0;
+      font-size: 16px;
+    }
+
+    .download-main:hover {
+      background: var(--navy);
+    }
+
+    .download-main:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .release-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: #d9efff;
+      text-decoration: underline;
+      font-size: 14px;
+    }
+
+    .release-status {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* RELEASE HISTORY */
+
+    .release-history {
+      background: var(--light);
+    }
+
+    .release-list {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .release-item {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .release-item h3 {
+      color: var(--navy);
+      font-size: 17px;
+      margin-bottom: 5px;
+    }
+
+    .release-date {
+      color: var(--blue);
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .release-notes {
+      color: var(--muted);
+      font-size: 14px;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #0b203b;
+      color: white;
+      padding: 38px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .footer-brand img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .footer-content p {
+      color: #b7c8dc;
+      font-size: 13px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-image {
+        max-width: 650px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .navbar {
+        flex-direction: column;
+        padding: 14px 0;
+        gap: 12px;
+      }
+
+      nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 13px;
+      }
+
+      .brand {
+        font-size: 16px;
+      }
+
+      .hero {
+        padding: 55px 0;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .hero-image img {
+        height: 230px;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+
+      .section-heading h2,
+      .showcase-text h2 {
+        font-size: 25px;
+      }
+
+      .features-grid,
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .download-info {
+        grid-template-columns: 1fr;
+      }
+
+      .download-box h2 {
+        font-size: 27px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header class="header">
-
-<a class="brand" href="#home" aria-label="Engineering Design Assistant Home">
-<img src="./assets/eda_logo.png" alt="โลโก้ EDA Engineering Design Assistant">
-<span>
-<b>Engineering Design Assistant</b>
-<small>ENGINEERING SOFTWARE</small>
-</span>
-</a>
-
-<nav aria-label="เมนูหลัก">
-<a href="#features">เครื่องมือคำนวณ</a>
-<a href="#about">เกี่ยวกับ EDA</a>
-<a href="#preview">ภาพตัวอย่าง</a>
-<a href="#download">ดาวน์โหลด</a>
-<a href="#versions">เวอร์ชัน</a>
-</nav>
-
-</header>
-
-<main id="home">
-
-<!-- HERO -->
-
-<section class="hero wrap">
-
-<div class="hero-copy">
-
-<span class="eyebrow">SANITARY ENGINEERING DESIGN SOFTWARE</span>
-
-<h1>
-คำนวณออกแบบระบบ<br>
-<em>วิศวกรรมสุขาภิบาล</em><br>
-ง่ายๆ ด้วยตัวคุณ
-</h1>
-
-<p>
-Engineering Design Assistant (EDA) คือโปรแกรมคำนวณและออกแบบระบบสุขาภิบาล สำหรับงานวิศวกรรมอาคาร ช่วยสนับสนุนการคำนวณระบบท่อ การออกแบบถังเก็บน้ำ และระบบประกอบอาคาร โดยรวบรวมเครื่องมือทางวิศวกรรมไว้ในโปรแกรมเดียว
-</p>
-
-<div class="actions">
-<a class="btn primary" href="#download">
-ดาวน์โหลดโปรแกรม ↓
-</a>
-
-<a class="btn secondary" href="#features">
-ดูเครื่องมือคำนวณ
-</a>
-</div>
-
-<div class="secure">
-<i></i>
-ดาวน์โหลดจาก GitHub Releases
-</div>
-
-</div>
-
-<div class="hero-visual">
-
-<img
-class="hero-photo"
-src="./assets/sanitary_piping.jpg.jpg"
-alt="ระบบท่อวิศวกรรมสุขาภิบาลภายในอาคาร"
->
-
-<div class="float-card">
-<span>↗</span>
-<div>
-<b>Sanitary Engineering</b>
-<small>Engineering Design Assistant</small>
-</div>
-</div>
-
-</div>
-
-</section>
-
-<!-- PROGRAM INFORMATION -->
-
-<section class="facts" aria-label="ข้อมูลโปรแกรม">
-
-<div>
-<small>ชื่อโปรแกรม</small>
-<b>Engineering Design Assistant</b>
-</div>
-
-<div>
-<small>ชื่อย่อ</small>
-<b>EDA</b>
-</div>
-
-<div>
-<small>ระบบปฏิบัติการ</small>
-<b>Windows 10 / 11</b>
-</div>
-
-<div>
-<small>ไฟล์ติดตั้ง</small>
-<b>Windows Installer (.exe)</b>
-</div>
-
-</section>
-
-<!-- ABOUT EDA / SEO CONTENT -->
-
-<section class="section wrap" id="about">
-
-<div class="seo-intro">
-
-<h2>EDA โปรแกรมคำนวณและออกแบบระบบสุขาภิบาล</h2>
-
-<p>
-EDA หรือ Engineering Design Assistant เป็นโปรแกรมออกแบบระบบสุขาภิบาลและโปรแกรมคำนวณระบบสุขาภิบาลที่พัฒนาขึ้นเพื่อสนับสนุนงานวิศวกรรมอาคาร โดยเน้นการคำนวณและออกแบบระบบท่อสุขาภิบาล รวมถึงระบบประกอบอาคารที่เกี่ยวข้อง
-</p>
-
-<p>
-โปรแกรมรวบรวมเครื่องมือสำหรับคำนวณขนาดท่อระบายน้ำ การออกแบบถังเก็บน้ำ การคำนวณขนาดท่อน้ำเย็น (CW) และการคำนวณระบบท่อน้ำเสีย (SW) และน้ำทิ้ง (KW) ช่วยให้การทำงานด้านวิศวกรรมสุขาภิบาลมีความสะดวกและเป็นระบบมากขึ้น
-</p>
-
-<p>
-สำหรับวิศวกร นักออกแบบระบบอาคาร นักศึกษา และผู้ที่ทำงานเกี่ยวข้องกับระบบสุขาภิบาล EDA เป็นเครื่องมือช่วยคำนวณและจัดเตรียมข้อมูลประกอบการออกแบบระบบวิศวกรรม
-</p>
-
-</div>
-
-<div class="heading" id="features">
-
-<span class="eyebrow">ENGINEERING CALCULATION TOOLS</span>
-
-<h2>เครื่องมือคำนวณระบบสุขาภิบาลใน EDA</h2>
-
-<p>
-รวมเครื่องมือคำนวณและออกแบบระบบวิศวกรรมสุขาภิบาลไว้ในพื้นที่ทำงานเดียว
-</p>
-
-</div>
-
-<div class="features">
-
-<article>
-<div class="ico">⌁</div>
-<h3>คำนวณขนาดท่อระบายน้ำ</h3>
-<p>
-เครื่องมือคำนวณขนาดท่อระบายน้ำฝนและปริมาณน้ำไหล เพื่อใช้ประกอบการออกแบบระบบระบายน้ำภายในโครงการ
-</p>
-</article>
-
-<article>
-<div class="ico">∑</div>
-<h3>ออกแบบถังเก็บน้ำ</h3>
-<p>
-เครื่องมือคำนวณปริมาตรถังเก็บน้ำดีและถังบำบัดหรือกักเก็บน้ำเสีย เพื่อประกอบการกำหนดความจุของถัง
-</p>
-</article>
-
-<article>
-<div class="ico">▤</div>
-<h3>คำนวณขนาดท่อน้ำเย็น (CW)</h3>
-<p>
-เครื่องมือคำนวณขนาดท่อระบบน้ำเย็นและอัตราการไหล สำหรับงานออกแบบระบบจ่ายน้ำภายในอาคาร
-</p>
-</article>
-
-<article>
-<div class="ico">▧</div>
-<h3>คำนวณขนาดท่อ SW / KW</h3>
-<p>
-เครื่องมือคำนวณขนาดท่อระบบน้ำเสีย (SW) และระบบน้ำทิ้ง (KW) สำหรับงานระบบสุขาภิบาลภายในอาคาร
-</p>
-</article>
-
-</div>
-
-<p class="note">
-รายละเอียดความสามารถขึ้นอยู่กับโมดูลและเวอร์ชันของโปรแกรมที่เผยแพร่
-</p>
-
-</section>
-
-<!-- PREVIEW -->
-
-<section class="showcase" id="preview">
-
-<div class="wrap">
-
-<div class="heading">
-
-<span class="eyebrow">WORKSPACE PREVIEW</span>
-
-<h2>ตัวอย่างหน้าจอโปรแกรม EDA</h2>
-
-<p>
-ภาพตัวอย่างพื้นที่ทำงานและเครื่องมือคำนวณระบบวิศวกรรมสุขาภิบาล
-</p>
-
-</div>
-
-<div class="preview">
-
-<img
-class="preview-image"
-src="./assets/eda_tools_preview.webp.png"
-alt="ภาพตัวอย่างเครื่องมือคำนวณและออกแบบระบบสุขาภิบาลในโปรแกรม EDA"
->
-
-<div class="preview-copy">
-
-<span class="eyebrow">YOUR ENGINEERING WORKSPACE</span>
-
-<h3>
-รวมเครื่องมือคำนวณ<br>
-ไว้ในโปรแกรมเดียว
-</h3>
-
-<p>
-EDA ช่วยรวบรวมเครื่องมือคำนวณงานวิศวกรรมสุขาภิบาลไว้ในพื้นที่ทำงานเดียว ตั้งแต่การคำนวณระบบท่อระบายน้ำ การออกแบบถังเก็บน้ำ ไปจนถึงการคำนวณระบบน้ำเย็นและระบบท่อระบายน้ำเสีย
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- BENEFITS -->
-
-<section class="section wrap">
-
-<div class="heading">
-
-<span class="eyebrow">WHY EDA</span>
-
-<h2>ทำไมจึงควรใช้ Engineering Design Assistant</h2>
-
-<p>
-เครื่องมือช่วยสนับสนุนกระบวนการทำงานด้านวิศวกรรมสุขาภิบาล
-</p>
-
-</div>
-
-<div class="benefits">
-
-<article>
-<h3>รวมเครื่องมือไว้ในที่เดียว</h3>
-<p>
-รวบรวมเครื่องมือคำนวณระบบสุขาภิบาลหลายประเภทไว้ในโปรแกรมเดียว ลดความยุ่งยากในการสลับใช้งานเครื่องมือหลายชุด
-</p>
-</article>
-
-<article>
-<h3>สนับสนุนงานออกแบบ</h3>
-<p>
-ช่วยคำนวณและจัดเตรียมข้อมูลที่เกี่ยวข้องกับการออกแบบระบบท่อและระบบประกอบอาคาร
-</p>
-</article>
-
-<article>
-<h3>ออกแบบเพื่อการใช้งานบน Windows</h3>
-<p>
-ใช้งานผ่านโปรแกรมบนระบบปฏิบัติการ Windows โดยดาวน์โหลดตัวติดตั้งจากหน้าเผยแพร่เวอร์ชันของ EDA
-</p>
-</article>
-
-</div>
-
-</section>
-
-<!-- DOWNLOAD -->
-
-<section class="download" id="download">
-
-<div class="wrap download-inner">
-
-<div>
-
-<span class="eyebrow light">GET THE LATEST VERSION</span>
-
-<h2>ดาวน์โหลดโปรแกรม EDA</h2>
-
-<p>
-ดาวน์โหลด Engineering Design Assistant โปรแกรมคำนวณและออกแบบระบบสุขาภิบาลสำหรับ Windows
-</p>
-
-<div class="meta">
-<span id="version">กำลังตรวจสอบเวอร์ชัน...</span>
-<span id="size"></span>
-</div>
-
-</div>
-
-<div class="download-action">
-
-<a
-id="download-button"
-class="btn dl"
-href="https://github.com/0623513755film-sudo/Engineering-Design-Assistant/releases/latest"
-target="_blank"
-rel="noopener noreferrer"
->
-ดาวน์โหลด EDA ↓
-</a>
-
-<a
-class="release-link"
-id="release-link"
-href="https://github.com/0623513755film-sudo/Engineering-Design-Assistant/releases"
-target="_blank"
-rel="noopener noreferrer"
->
-ดูรายละเอียด Release ↗
-</a>
-
-<p id="status" role="status" aria-live="polite">
-กำลังเชื่อมต่อ GitHub Releases
-</p>
-
-</div>
-
-</div>
-
-<div class="wrap requirements">
-
-<b>ความต้องการเบื้องต้น</b>
-<span>Windows 10 / 11</span>
-<span>พื้นที่ว่างสำหรับติดตั้งโปรแกรม</span>
-<span>สิทธิ์ติดตั้งโปรแกรมบนเครื่อง</span>
-
-</div>
-
-</section>
-
-<!-- VERSION HISTORY -->
-
-<section class="section wrap" id="versions">
-
-<div class="heading">
-
-<span class="eyebrow">RELEASE NOTES</span>
-
-<h2>เวอร์ชันและประวัติการอัปเดต EDA</h2>
-
-<p>
-ตรวจสอบเวอร์ชันล่าสุดและรายละเอียดการปรับปรุงโปรแกรมจาก GitHub Releases
-</p>
-
-</div>
-
-<div id="release-list" class="release-list">
-<p class="loading">กำลังโหลดประวัติเวอร์ชัน...</p>
-</div>
-
-</section>
-
-</main>
-
-<!-- FOOTER -->
-
-<footer>
-
-<a class="brand" href="#home">
-<img src="./assets/eda_logo.png" alt="โลโก้ Engineering Design Assistant">
-<span>
-<b>Engineering Design Assistant</b>
-<small>ENGINEERING SOFTWARE</small>
-</span>
-</a>
-
-<span>
-© <span id="year"></span> Engineering Design Assistant
-</span>
-
-<a href="#download">ดาวน์โหลด EDA ↑</a>
-
-</footer>
-
-<!-- JAVASCRIPT -->
-
-<script>
-
-const GITHUB_API =
-"https://api.github.com/repos/0623513755film-sudo/Engineering-Design-Assistant/releases";
-
-const RELEASE_PAGE =
-"https://github.com/0623513755film-sudo/Engineering-Design-Assistant/releases";
-
-document.getElementById("year").textContent =
-new Date().getFullYear();
-
-async function loadReleases() {
-
-const version = document.getElementById("version");
-const size = document.getElementById("size");
-const status = document.getElementById("status");
-const list = document.getElementById("release-list");
-const button = document.getElementById("download-button");
-const releaseLink = document.getElementById("release-link");
-
-try {
-
-const response = await fetch(GITHUB_API);
-
-if (!response.ok) {
-throw new Error("GitHub API unavailable");
-}
-
-const releases = await response.json();
-
-if (!Array.isArray(releases) || releases.length === 0) {
-throw new Error("No releases found");
-}
-
-const latest = releases[0];
-
-version.textContent = latest.tag_name || "Latest Version";
-
-button.href = latest.html_url || RELEASE_PAGE;
-releaseLink.href = latest.html_url || RELEASE_PAGE;
-
-const exe = (latest.assets || []).find(asset =>
-asset.name.toLowerCase().endsWith(".exe")
-);
-
-if (exe) {
-
-size.textContent =
-"ขนาดไฟล์ " +
-(exe.size / 1024 / 1024).toFixed(2) +
-" MB";
-
-button.href = exe.browser_download_url;
-
-} else {
-
-size.textContent = "ดูไฟล์ติดตั้งใน GitHub Releases";
-
-}
-
-status.textContent = "พร้อมดาวน์โหลดเวอร์ชันล่าสุด";
-
-list.innerHTML = "";
-
-releases.forEach(release => {
-
-const item = document.createElement("article");
-item.className = "release-item";
-
-const title = document.createElement("h3");
-title.textContent = release.tag_name || "Version";
-
-const date = document.createElement("small");
-
-date.textContent =
-release.published_at
-? new Date(release.published_at).toLocaleDateString("th-TH")
-: "";
-
-const description = document.createElement("p");
-
-description.textContent =
-release.body || "ไม่มีรายละเอียดการอัปเดต";
-
-const link = document.createElement("a");
-
-link.href = release.html_url;
-link.target = "_blank";
-link.rel = "noopener noreferrer";
-link.textContent = "ดูรายละเอียดเวอร์ชัน ↗";
-
-item.append(title, date, description, link);
-
-list.appendChild(item);
-
-});
-
-} catch (error) {
-
-version.textContent = "ดูเวอร์ชันล่าสุดบน GitHub";
-
-status.textContent =
-"ไม่สามารถโหลดข้อมูลอัตโนมัติได้ กรุณาเปิดหน้า Releases";
-
-button.href = RELEASE_PAGE;
-releaseLink.href = RELEASE_PAGE;
-
-list.innerHTML = "";
-
-const message = document.createElement("p");
-
-message.className = "loading";
-message.textContent =
-"ไม่สามารถโหลดประวัติเวอร์ชันได้ในขณะนี้ กรุณาตรวจสอบข้อมูลที่ GitHub Releases";
-
-list.appendChild(message);
-
-}
-
-}
-
-loadReleases();
-
-</script>
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
+      <a class="brand" href="#home">
+        <img src="./assets/eda_logo.png" alt="EDA Logo">
+        <span>Engineering Design Assistant</span>
+      </a>
+
+      <nav>
+        <a href="#home">หน้าหลัก</a>
+        <a href="#features">ความสามารถ</a>
+        <a href="#about">เกี่ยวกับโปรแกรม</a>
+        <a href="#download" class="nav-download">ดาวน์โหลด</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+
+        <div>
+          <div class="hero-tag">ENGINEERING DESIGN ASSISTANT</div>
+
+          <h1>
+            คำนวณออกแบบระบบ<br>
+            <span>วิศวกรรมสุขาภิบาล</span><br>
+            ง่ายๆ ด้วยตัวคุณ
+          </h1>
+
+          <p>
+            Engineering Design Assistant (EDA)
+            โปรแกรมช่วยคำนวณและออกแบบระบบวิศวกรรมสุขาภิบาล
+            สำหรับงานออกแบบระบบประกอบอาคาร
+            ช่วยให้การคำนวณเป็นเรื่องง่ายและสะดวกยิ่งขึ้น
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#download" class="btn btn-primary">
+              ดาวน์โหลดโปรแกรม
+            </a>
+            <a href="#features" class="btn btn-outline">
+              ดูความสามารถโปรแกรม
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img
+            src="./assets/sanitary_piping.jpg.jpg"
+            alt="งานออกแบบระบบท่อวิศวกรรมสุขาภิบาล"
+          >
+        </div>
+
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="intro" id="about">
+      <div class="container intro-content">
+        <h2>Engineering Design Assistant (EDA) คืออะไร?</h2>
+
+        <p>
+          EDA หรือ Engineering Design Assistant
+          เป็นโปรแกรมช่วยคำนวณและออกแบบระบบวิศวกรรมสุขาภิบาล
+          สำหรับงานวิศวกรรมอาคาร
+          โดยรวบรวมเครื่องมือคำนวณที่เกี่ยวข้องกับระบบท่อ
+          และระบบประกอบอาคารไว้ในโปรแกรมเดียว
+        </p>
+
+        <p>
+          ออกแบบมาเพื่อช่วยให้ผู้ออกแบบสามารถทำงานได้สะดวกขึ้น
+          ลดขั้นตอนการคำนวณซ้ำ และช่วยจัดระเบียบข้อมูลในการออกแบบ
+        </p>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">PROGRAM FEATURES</div>
+          <h2>ความสามารถของโปรแกรม EDA</h2>
+          <p>
+            เครื่องมือคำนวณสำหรับงานออกแบบระบบวิศวกรรมสุขาภิบาล
+            ครอบคลุมระบบหลักที่ใช้ในงานอาคาร
+          </p>
+        </div>
+
+        <div class="features-grid">
+
+          <article class="feature-card">
+            <div class="feature-icon">⌁</div>
+            <h3>คำนวณขนาดท่อระบายน้ำ</h3>
+            <p>
+              เครื่องมือช่วยคำนวณขนาดท่อระบายน้ำ
+              และข้อมูลที่เกี่ยวข้องกับการออกแบบระบบระบายน้ำ
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">▤</div>
+            <h3>ออกแบบถังเก็บน้ำ</h3>
+            <p>
+              คำนวณปริมาตรถังเก็บน้ำดีและถังบำบัดน้ำเสีย
+              เพื่อใช้ประกอบการออกแบบระบบสุขาภิบาล
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">◉</div>
+            <h3>ระบบน้ำเย็น (CW)</h3>
+            <p>
+              เครื่องมือคำนวณที่เกี่ยวข้องกับระบบท่อน้ำเย็น
+              และการออกแบบระบบจ่ายน้ำภายในอาคาร
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">◎</div>
+            <h3>ระบบน้ำเสียและน้ำทิ้ง</h3>
+            <p>
+              เครื่องมือสำหรับงานคำนวณระบบน้ำเสีย (SW)
+              และระบบน้ำทิ้ง (KW)
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE -->
+    <section class="showcase">
+      <div class="container showcase-grid">
+
+        <div class="showcase-image">
+          <img
+            src="./assets/eda_tools_preview.webp.png"
+            alt="ภาพตัวอย่างโปรแกรม Engineering Design Assistant"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="showcase-text">
+          <div class="eyebrow">DESIGN WORKFLOW</div>
+          <h2>รวมเครื่องมือออกแบบไว้ในโปรแกรมเดียว</h2>
+
+          <p>
+            โปรแกรม EDA ถูกพัฒนาขึ้นเพื่อช่วยสนับสนุนงานคำนวณ
+            และออกแบบระบบวิศวกรรมสุขาภิบาล
+            โดยเน้นการใช้งานที่สะดวกและการจัดการข้อมูลอย่างเป็นระบบ
+          </p>
+
+          <ul class="check-list">
+            <li>รวมเครื่องมือคำนวณระบบสุขาภิบาล</li>
+            <li>ช่วยลดขั้นตอนการคำนวณด้วยตนเอง</li>
+            <li>จัดการข้อมูลโครงการได้สะดวก</li>
+            <li>เหมาะสำหรับงานออกแบบระบบประกอบอาคาร</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section>
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">WHY EDA</div>
+          <h2>ทำไมต้องใช้ Engineering Design Assistant?</h2>
+          <p>
+            ตัวช่วยในการทำงานออกแบบระบบสุขาภิบาล
+            ที่รวบรวมเครื่องมือไว้ในที่เดียว
+          </p>
+        </div>
+
+        <div class="benefits-grid">
+
+          <article class="benefit-card">
+            <h3>ทำงานสะดวกขึ้น</h3>
+            <p>
+              เข้าถึงเครื่องมือคำนวณต่างๆ ได้จากโปรแกรมเดียว
+              ไม่จำเป็นต้องแยกเปิดเครื่องมือหลายชุด
+            </p>
+          </article>
+
+          <article class="benefit-card">
+            <h3>จัดการข้อมูลโครงการ</h3>
+            <p>
+              ช่วยจัดเก็บและเรียกดูข้อมูลการคำนวณ
+              เพื่อให้การทำงานแต่ละโครงการเป็นระบบ
+            </p>
+          </article>
+
+          <article class="benefit-card">
+            <h3>สนับสนุนงานออกแบบ</h3>
+            <p>
+              ช่วยสนับสนุนการคำนวณและออกแบบระบบสุขาภิบาล
+              สำหรับงานวิศวกรรมอาคาร
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="download-section" id="download">
+      <div class="container download-box">
+
+        <div class="eyebrow">DOWNLOAD EDA</div>
+        <h2>ดาวน์โหลด Engineering Design Assistant</h2>
+
+        <p>
+          ดาวน์โหลดโปรแกรม EDA สำหรับระบบปฏิบัติการ Windows
+          ผ่านหน้าเผยแพร่โปรแกรมอย่างเป็นทางการ
+        </p>
+
+        <div class="download-card">
+
+          <h3>Engineering Design Assistant (EDA)</h3>
+
+          <div class="download-info">
+
+            <div class="info-item">
+              <small>เวอร์ชันล่าสุด</small>
+              <strong id="version">กำลังตรวจสอบ...</strong>
+            </div>
+
+            <div class="info-item">
+              <small>ขนาดไฟล์ติดตั้ง</small>
+              <strong id="fileSize">กำลังตรวจสอบ...</strong>
+            </div>
+
+            <div class="info-item">
+              <small>ระบบปฏิบัติการ</small>
+              <strong>Windows 10 / 11</strong>
+            </div>
+
+            <div class="info-item">
+              <small>รูปแบบไฟล์</small>
+              <strong>Windows Installer (.exe)</strong>
+            </div>
+
+          </div>
+
+          <a
+            id="downloadButton"
+            class="btn download-main"
+            href="https://github.com/0623513755film-sudo/Engineering-Design-Assistant/releases/latest"
+            target="_blank"
+            rel="noopener"
+          >
+            ดาวน์โหลดโปรแกรม
+          </a>
+
+          <p class="release-status" id="releaseStatus">
+            กำลังเชื่อมต่อข้อมูลเวอร์ชันโปรแกรม...
+          </p>
+
+        </div>
+
+        <a
+          class="release-link"
+          href="https://github.com/0623513755film-sudo/Engineering-Design-Assistant/releases"
+          target="_blank"
+          rel="noopener"
+        >
+          ดูเวอร์ชันและประวัติการเผยแพร่ทั้งหมด
+        </a>
+
+      </div>
+    </section>
+
+    <!-- RELEASE HISTORY -->
+    <section class="release-history" id="releases">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">UPDATE HISTORY</div>
+          <h2>ประวัติการอัปเดตโปรแกรม</h2>
+          <p>
+            รายการเวอร์ชันที่เผยแพร่ผ่าน GitHub Releases
+          </p>
+        </div>
+
+        <div class="release-list" id="releaseList">
+          <div class="release-item">
+            <h3>กำลังโหลดข้อมูลการอัปเดต...</h3>
+            <p class="release-notes">
+              กรุณารอสักครู่
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+
+      <div class="footer-brand">
+        <img src="./assets/eda_logo.png" alt="EDA Logo">
+        <span>Engineering Design Assistant (EDA)</span>
+      </div>
+
+      <p>
+        © <span id="year"></span>
+        Engineering Design Assistant. All rights reserved.
+      </p>
+
+    </div>
+  </footer>
+
+  <!-- GITHUB RELEASE API -->
+  <script>
+    const GITHUB_API =
+      "https://api.github.com/repos/0623513755film-sudo/Engineering-Design-Assistant/releases";
+
+    const GITHUB_RELEASES =
+      "https://github.com/0623513755film-sudo/Engineering-Design-Assistant/releases";
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    function formatFileSize(bytes) {
+      if (!bytes || bytes <= 0) return "ไม่ระบุ";
+
+      const units = ["Bytes", "KB", "MB", "GB"];
+      let size = bytes;
+      let index = 0;
+
+      while (size >= 1024 && index < units.length - 1) {
+        size /= 1024;
+        index++;
+      }
+
+      return size.toFixed(2) + " " + units[index];
+    }
+
+    function formatDate(dateString) {
+      if (!dateString) return "ไม่ระบุวันที่";
+
+      const date = new Date(dateString);
+
+      return date.toLocaleDateString("th-TH", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        }[char];
+      });
+    }
+
+    async function loadReleases() {
+      const versionElement = document.getElementById("version");
+      const fileSizeElement = document.getElementById("fileSize");
+      const downloadButton = document.getElementById("downloadButton");
+      const statusElement = document.getElementById("releaseStatus");
+      const releaseList = document.getElementById("releaseList");
+
+      try {
+        const response = await fetch(GITHUB_API, {
+          headers: {
+            "Accept": "application/vnd.github+json"
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error("ไม่สามารถดึงข้อมูล GitHub Releases ได้");
+        }
+
+        const releases = await response.json();
+
+        if (!Array.isArray(releases) || releases.length === 0) {
+          throw new Error("ยังไม่มีการเผยแพร่โปรแกรม");
+        }
+
+        const latestRelease = releases.find(
+          release => !release.draft && !release.prerelease
+        );
+
+        if (!latestRelease) {
+          throw new Error("ไม่พบเวอร์ชันที่เผยแพร่แล้ว");
+        }
+
+        const exeFile = (latestRelease.assets || []).find(asset =>
+          asset.name.toLowerCase().endsWith(".exe")
+        );
+
+        versionElement.textContent =
+          latestRelease.tag_name || latestRelease.name || "Latest";
+
+        if (exeFile) {
+          fileSizeElement.textContent =
+            formatFileSize(exeFile.size);
+
+          downloadButton.href = exeFile.browser_download_url;
+          downloadButton.textContent = "ดาวน์โหลดโปรแกรม (.exe)";
+          statusElement.textContent =
+            "พร้อมดาวน์โหลดเวอร์ชันล่าสุด";
+        } else {
+          fileSizeElement.textContent = "ไม่พบไฟล์ .exe";
+          downloadButton.href = latestRelease.html_url || GITHUB_RELEASES;
+          downloadButton.textContent = "ดูหน้าดาวน์โหลดโปรแกรม";
+          statusElement.textContent =
+            "ไม่พบไฟล์ติดตั้ง .exe ใน Release ล่าสุด";
+        }
+
+        releaseList.innerHTML = "";
+
+        releases
+          .filter(release => !release.draft)
+          .slice(0, 8)
+          .forEach(release => {
+
+            const item = document.createElement("article");
+            item.className = "release-item";
+
+            const title = escapeHTML(
+              release.name || release.tag_name || "Version"
+            );
+
+            const date = escapeHTML(
+              formatDate(release.published_at || release.created_at)
+            );
+
+            const notes = escapeHTML(
+              release.body || "ไม่มีรายละเอียดการอัปเดต"
+            );
+
+            item.innerHTML = `
+              <h3>${title}</h3>
+              <div class="release-date">${date}</div>
+              <div class="release-notes">${notes}</div>
+            `;
+
+            releaseList.appendChild(item);
+          });
+
+      } catch (error) {
+        console.error(error);
+
+        versionElement.textContent = "ตรวจสอบไม่ได้";
+        fileSizeElement.textContent = "ตรวจสอบไม่ได้";
+
+        downloadButton.href = GITHUB_RELEASES;
+        downloadButton.textContent = "ไปยังหน้าดาวน์โหลดโปรแกรม";
+
+        statusElement.textContent =
+          "ไม่สามารถโหลดข้อมูลอัตโนมัติได้ สามารถเปิดหน้า GitHub Releases เพื่อดาวน์โหลดได้";
+
+        releaseList.innerHTML = `
+          <div class="release-item">
+            <h3>ไม่สามารถโหลดประวัติการอัปเดตได้</h3>
+            <p class="release-notes">
+              กรุณาตรวจสอบข้อมูลผ่าน GitHub Releases
+            </p>
+            <a href="${GITHUB_RELEASES}" target="_blank" rel="noopener">
+              เปิด GitHub Releases
+            </a>
+          </div>
+        `;
+      }
+    }
+
+    loadReleases();
+  </script>
 
 </body>
 </html>
