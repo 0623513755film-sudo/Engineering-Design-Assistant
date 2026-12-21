@@ -15,9 +15,28 @@
   <meta name="theme-color" content="#102b50">
 
   <link rel="canonical" href="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/">
-  <link rel="icon" type="image/png" href="./assets/eda_logo.png">
-  <link rel="apple-touch-icon" href="./assets/eda_logo.png">
 
+  <!-- EDA WEBSITE ICON -->
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="96x96"
+    href="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/assets/eda_logo.png"
+  >
+
+  <link
+    rel="shortcut icon"
+    type="image/png"
+    href="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/assets/eda_logo.png"
+  >
+
+  <link
+    rel="apple-touch-icon"
+    sizes="180x180"
+    href="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/assets/eda_logo.png"
+  >
+
+  <!-- OPEN GRAPH -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="th_TH">
   <meta property="og:site_name" content="Engineering Design Assistant (EDA)">
@@ -25,12 +44,15 @@
   <meta property="og:description" content="โปรแกรมคำนวณและออกแบบระบบวิศวกรรมสุขาภิบาลสำหรับงานวิศวกรรมอาคาร">
   <meta property="og:url" content="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/">
   <meta property="og:image" content="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/assets/eda_logo.png">
+  <meta property="og:image:alt" content="Engineering Design Assistant EDA Logo">
 
+  <!-- TWITTER -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Engineering Design Assistant (EDA)">
   <meta name="twitter:description" content="โปรแกรมคำนวณและออกแบบระบบสุขาภิบาล">
   <meta name="twitter:image" content="https://0623513755film-sudo.github.io/Engineering-Design-Assistant/assets/eda_logo.png">
 
+  <!-- STRUCTURED DATA -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -677,7 +699,12 @@
   <header>
     <div class="container navbar">
       <a class="brand" href="#home">
-        <img src="./assets/eda_logo.png" alt="EDA Logo">
+        <img
+          src="./assets/eda_logo.png"
+          alt="EDA Logo"
+          width="45"
+          height="45"
+        >
         <span>Engineering Design Assistant</span>
       </a>
 
@@ -981,7 +1008,12 @@
     <div class="container footer-content">
 
       <div class="footer-brand">
-        <img src="./assets/eda_logo.png" alt="EDA Logo">
+        <img
+          src="./assets/eda_logo.png"
+          alt="EDA Logo"
+          width="40"
+          height="40"
+        >
         <span>Engineering Design Assistant (EDA)</span>
       </div>
 
@@ -1076,6 +1108,7 @@
         }
 
         const exeFile = (latestRelease.assets || []).find(asset =>
+          typeof asset.name === "string" &&
           asset.name.toLowerCase().endsWith(".exe")
         );
 
